@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Forbidden Palace — VRChat nightclub · VIP & VIP Premium</title>
+<meta name="description" content="The Forbidden Palace (TFP), a neon nightclub world in VRChat. Adults only (18+). Register to see inside.">
+<meta property="og:title" content="The Forbidden Palace — VRChat nightclub">
+<meta property="og:image" content="img/lobby.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="rj-badge">⚙ Website linked to <b>RJ Role System</b></div>
+<canvas id="sparks" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="logo" href="#top">The Forbidden Palace</a>
+  <nav id="menu" hidden>
+    <a href="#club" data-i="nav_club">The Club</a>
+    <a href="#vip" data-i="nav_vip">VIP</a><a href="#frames" id="nav-frames">VIP frames</a>
+    <a href="#gallery" data-i="nav_gallery">Gallery</a>
+    <a href="#team" data-i="nav_team">Team</a>
+    <a href="#faq" data-i="nav_faq">FAQ</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="slides">
+      <img src="img/hall.jpg" alt="Entrance" class="on">
+      <img src="img/lobby.jpg" alt="Lobby">
+    </div>
+    <div class="hero-text">
+      <span class="badge">18+ · VRChat · PC &amp; Quest</span>
+      <h1>The Forbidden <em>Palace</em></h1>
+      <p data-i="hero_sub">Neon nights, live dancers and a VIP world of your own.</p>
+      <div class="cta">
+        <a class="btn hot" id="hero-in" href="#gate" data-i="gate_btn">Register to enter (18+)</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="gate" class="wrap">
+    <h2 data-i="gate_title">Register to see inside</h2>
+    <p class="lead" data-i="gate_lead">This world has 18+ areas. Without an account you only see this page.</p>
+    <div class="price gatebox">
+      <ul class="gatelist">
+        <li data-i="gate_1">Photos of every area of the world</li>
+        <li data-i="gate_2">Everything for sale: VIP, VIP Premium and the 74 picture frames</li>
+        <li data-i="gate_3">Prices, payment and private chat with the owner</li>
+      </ul>
+      <p class="entry" data-i="gate_fee">Entry: $1 USD, one single payment with PayPal.</p>
+      <label class="adult"><input id="adult" type="checkbox"> <span data-i="gate_adult">I am 18 or older and I want to see 18+ content.</span></label>
+      <div id="gate-in" class="stack">
+        <div id="g-google" hidden></div>
+        <button id="g-github" class="btn ghost" type="button" data-i="gate_github" hidden>Continue with GitHub</button>
+        <form id="gate-mail" class="stack">
+          <label for="gm" data-i="gate_mail">Your email (Google or any other)</label>
+          <input id="gm" type="email" maxlength="120" autocomplete="email" required>
+          <button class="btn hot" data-i="acc_send">Send me a code</button>
+        </form>
+        <form id="gate-code" class="stack" hidden>
+          <label for="gc" data-i="acc_code">Type the code we emailed you</label>
+          <input id="gc" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required>
+          <button class="btn hot" data-i="acc_enter">Sign in</button>
+          <button id="gate-back" class="link" type="button" data-i="acc_other">Use another email</button>
+        </form>
+      </div>
+      <button id="gate-go" class="btn hot" type="button" data-i="gate_go" hidden>Enter</button>
+      <div id="gate-pay" hidden><p data-i="gate_paynow">Last step: pay $1 with PayPal. The door opens by itself.</p><div id="paypal"></div></div>
+      <p id="gate-msg" role="status"></p>
+      <p class="note" data-i="gate_priv">We keep your email only to sign you in and manage your purchases. Ask the owner to delete it whenever you like.</p>
+    </div>
+  </section>
+  <div id="inside" hidden></div>
+</main>
+
+<footer>
+  <div class="logo">The Forbidden Palace</div>
+  <p data-i="foot">A fan-made VRChat community. Not affiliated with VRChat Inc. Adults only (18+).</p>
+  <p><a href="admin.html">Owner</a></p>
+</footer>
+
+<button id="music" aria-label="Music" aria-pressed="false" title="Music">♫</button>
+<button id="globe" aria-label="Language" aria-expanded="false">🌐</button>
+<div id="langs" hidden>
+  <button data-lang="en">English</button>
+  <button data-lang="es">Español</button>
+  <button data-lang="pt">Português</button>
+  <button data-lang="fr">Français</button>
+  <button data-lang="de">Deutsch</button>
+  <button data-lang="ja">日本語</button>
+</div>
+
+<dialog id="buy">
+  <h3 id="buy-plan"></h3>
+  <form id="mailform">
+    <label for="mail" data-i="acc_email">Sign in with your email</label>
+    <input id="mail" type="email" maxlength="120" autocomplete="email" required>
+    <button class="btn hot" data-i="acc_send">Send me a code</button>
+  </form>
+  <form id="codeform" hidden>
+    <label for="mailcode" data-i="acc_code">Type the code we emailed you</label>
+    <input id="mailcode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required>
+    <button class="btn hot" data-i="acc_enter">Sign in</button>
+    <button id="mail-back" class="link" type="button" data-i="acc_other">Use another email</button>
+  </form>
+  <p id="who" class="hint" hidden><span id="who-mail"></span> · <button id="signout" class="link" type="button" data-i="acc_out">Sign out</button></p>
+  <form id="regform" hidden>
+    <label for="vrname" data-i="reg_name">Your exact VRChat name</label>
+    <input id="vrname" maxlength="64" minlength="2" required autocomplete="off">
+    <button class="btn hot" data-i="reg_send">Register</button>
+  </form>
+  <p id="reg-msg" role="status"></p>
+  <div id="pay"></div>
+  <form method="dialog"><button class="btn ghost" data-i="close">Close</button></form>
+</dialog>
+
+<dialog id="zoom"><img alt=""></dialog>
+
+<script src="config.js"></script>
+<script src="lang.js"></script>
+<script src="app.js"></script>
+<script src="chat.js"></script>
+<script src="frames.js"></script>
+<script src="gate.js"></script>
+<script src="music.js"></script>
+</body>
+</html>

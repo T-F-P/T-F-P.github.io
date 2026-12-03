@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Owner panel — The Forbidden Palace</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="rj-badge">⚙ Website linked to <b>RJ Role System</b></div>
+<main class="admin">
+  <a class="logo" href="./">The Forbidden Palace</a>
+  <h2>Owner panel</h2>
+  <p id="msg" role="status"></p>
+
+  <form id="login" class="box stack">
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button class="btn hot">Continue</button>
+    <button id="forgot-open" class="link" type="button">First time or forgot password</button>
+  </form>
+
+  <form id="step2" class="box stack" hidden>
+    <p class="hint">Two-step verification: type the code we sent to your email.</p>
+    <input id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-label="Code" required>
+    <button class="btn hot">Enter</button>
+  </form>
+
+  <form id="forgot" class="box stack" hidden>
+    <p class="hint">We send a code to the owner email, then you choose a new password (10 characters or more).</p>
+    <input id="f-email" type="email" placeholder="Email" autocomplete="username" required>
+    <button id="f-send" class="btn ghost" type="button">Send me a code</button>
+    <input id="f-code" inputmode="numeric" maxlength="6" placeholder="Code" autocomplete="one-time-code">
+    <input id="f-pass" type="password" placeholder="New password" autocomplete="new-password" minlength="10">
+    <button class="btn hot">Save password</button>
+    <button id="forgot-close" class="link" type="button">Back</button>
+  </form>
+
+  <div id="panel" hidden>
+    <section class="box" id="paypal-box">
+      <h3>PayPal · $1</h3>
+      <p id="pp-state" class="ppstate"></p>
+      <p id="pp-owner" class="hint" hidden>Only the owner can connect PayPal. · Solo el dueño puede conectar PayPal.</p>
+      <form id="pp-form" class="stack" autocomplete="off">
+        <details>
+          <summary>Cómo conseguir las dos claves · How to get the two keys</summary>
+          <ol class="steps">
+            <li>Entra en <a href="https://developer.paypal.com/dashboard/applications/live" target="_blank" rel="noopener">developer.paypal.com</a> con tu cuenta PayPal <b>Business</b>. · Sign in with your PayPal <b>Business</b> account.</li>
+            <li>Arriba elige <b>Live</b>. · Choose <b>Live</b> at the top.</li>
+            <li>Pulsa <b>Create App</b>, ponle un nombre y créala. · Press <b>Create App</b> and give it a name.</li>
+            <li>Copia <b>Client ID</b> y <b>Secret</b> y pégalos aquí. · Copy <b>Client ID</b> and <b>Secret</b> here.</li>
+          </ol>
+          <p class="hint">No compartas el Secret con nadie. Aquí se guarda en el servidor y no se vuelve a mostrar. · Never share the Secret. It is stored on the server and never shown again.</p>
+        </details>
+        <label for="pp-id">Client ID</label>
+        <input id="pp-id" maxlength="120" autocomplete="off" required>
+        <label for="pp-secret">Secret</label>
+        <input id="pp-secret" type="password" maxlength="120" autocomplete="new-password" required>
+        <label for="pp-env">Modo · Mode</label>
+        <select id="pp-env"><option value="live">Live — dinero real · real money</option><option value="sandbox">Sandbox — prueba · test</option></select>
+        <button class="btn hot">Conectar PayPal · Connect PayPal</button>
+        <button id="pp-off" class="btn ghost" type="button" hidden>Desconectar · Disconnect</button>
+      </form>
+    </section>
+    <section class="box">
+      <h3>Paid $1 · Han pagado $1</h3>
+      <ul id="members"></ul>
+    </section>
+    <section class="box">
+      <h3>Waiting for approval</h3>
+      <p class="hint">Check that you received the payment, then press ✔.</p>
+      <ul id="pending"></ul>
+    </section>
+    <section class="box">
+      <h3>Active VIPs</h3>
+      <ul id="active"></ul>
+      <button id="publish" class="btn ghost" type="button">Publish list again</button>
+    </section>
+    <section class="box">
+      <h3>VIP prices</h3>
+      <p class="hint">Write them as you want them shown, for example $5. Leave empty to show —</p>
+      <form id="planform" class="stack">
+        <label for="price-vip">VIP (7 days)</label>
+        <input id="price-vip" maxlength="20" placeholder="$0">
+        <label for="price-premium">VIP Premium (30 days)</label>
+        <input id="price-premium" maxlength="20" placeholder="$0">
+        <button class="btn ghost">Save prices</button>
+      </form>
+    </section>
+    <section class="box">
+      <h3>How you get paid</h3>
+      <form id="payform"></form>
+    </section>
+    <section id="chats" class="box"></section>
+    <section id="frames-admin" class="box"></section>
+    <section id="admin-only" class="box stack" hidden>
+      <h3>Site creator</h3>
+      <p class="hint">Owner email: <b id="owner-now"></b></p>
+      <input id="new-owner" type="email" placeholder="New owner email">
+      <button id="set-owner" class="btn ghost" type="button">Change owner email</button>
+      <button id="invite" class="btn ghost" type="button">Send invitation to the owner</button>
+    </section>
+    <button id="logout" class="btn ghost" type="button">Log out</button>
+  </div>
+</main>
+<script src="config.js"></script>
+<script src="pay-editor.js"></script>
+<script src="chat.js"></script>
+<script src="frames.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
