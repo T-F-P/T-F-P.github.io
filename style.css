@@ -197,3 +197,6 @@ button.framecard{cursor:pointer}
 .framecard.nosale{opacity:.5}.framecard.sold{border-color:var(--blue)}
 #prices-box select{width:100%;padding:12px;border-radius:12px;background:#12071c;color:var(--text);border:1px solid var(--purple);font:inherit}
 .savebar{position:sticky;bottom:34px;margin-top:18px;background:#1b0b28;border:1px solid var(--gold);border-radius:16px;padding:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;z-index:5}.savebar .paynote{width:100%;text-align:center;margin:0}.savebar .paynote:empty{display:none}.savebar .btn{padding:10px 22px}
+.pgroup{margin:34px 0 4px;font-size:1.25rem;color:var(--soft);border-bottom:1px solid var(--purple);padding-bottom:8px}
+.panelnav{justify-content:center;gap:8px}
+#panel section,.pgroup{scroll-margin-top:16px}

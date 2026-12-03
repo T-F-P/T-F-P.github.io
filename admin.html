@@ -41,24 +41,11 @@
   </form>
 
   <div id="panel" hidden>
-    <nav class="paylangs panelnav"><a href="#guide-box">Guía · Guide</a><a href="#prices-box">Precios · Prices</a><a href="#grant-box">VIP</a><a href="#frames-admin">Cuadros · Frames</a><a href="#pending-box">Compras · Purchases</a><a href="#paypal-box">PayPal</a><a href="#chats">Chat</a></nav>
+    <nav class="paylangs panelnav"><a href="#guide-box">📖 Guía · Guide</a><a href="#paypal-box">💳 PayPal</a><a href="#pay-box">🏦 Cobros · Payments</a><a href="#prices-box">💲 Precios · Prices</a><a href="#pending-box">✔ Compras · Purchases</a><a href="#chats">💬 Chat</a><a href="#frames-admin">🖼 Cuadros · Frames</a><a href="#grant-box">👑 Dar VIP · Give VIP</a><a href="#active-box">⭐ VIP activos · Active VIPs</a><a href="#members-box">👥 Entradas · Entries</a></nav>
     <section class="box" id="guide-box"></section>
-    <section class="box" id="prices-box"></section>
-    <section class="box" id="grant-box">
-      <h3>Give VIP · Dar VIP</h3>
-      <p class="hint">Write the exact VRChat name. The world gives the role by itself within a few minutes. · Escribe el nombre exacto de VRChat. El mundo da el rol solo en unos minutos.</p>
-      <form id="grantform" class="stack" autocomplete="off">
-        <label for="g-name">VRChat name · Nombre de VRChat</label>
-        <input id="g-name" maxlength="64" required>
-        <label for="g-plan">Role · Rol</label>
-        <select id="g-plan"><option value="vip">VIP — 24 hours · 24 horas</option><option value="premium">VIP Premium — 30 days · 30 días</option></select>
-        <button class="btn hot">Give · Dar</button>
-      </form>
-      <p class="hint">VIP Premium can gift a normal VIP (24 hours) to one person at a time inside the world. · El VIP Premium puede regalar un VIP normal (24 horas) a una persona a la vez dentro del mundo.</p>
-    </section>
-    <section id="frames-admin" class="box"></section>
+    <h2 class="pgroup">1 · Para empezar · Set up</h2>
     <section class="box" id="paypal-box">
-      <h3>PayPal · $1</h3>
+      <h3>PayPal · $1 entrada · entry</h3>
       <p id="pp-state" class="ppstate"></p>
       <p id="pp-owner" class="hint" hidden>Only the owner can connect PayPal. · Solo el dueño puede conectar PayPal.</p>
       <form id="pp-form" class="stack" autocomplete="off">
@@ -82,27 +69,43 @@
         <button id="pp-off" class="btn ghost" type="button" hidden>Desconectar · Disconnect</button>
       </form>
     </section>
-    <section class="box">
-      <h3>Paid $1 · Han pagado $1</h3>
-      <ul id="members"></ul>
+    <section class="box" id="pay-box">
+      <h3>How you get paid · Cómo te pagan</h3>
+      <p class="hint">Links or accounts the buyers see to pay for VIP. · Enlaces o cuentas que ven los compradores para pagar el VIP.</p>
+      <form id="payform"></form>
     </section>
+    <section class="box" id="prices-box"></section>
+    <h2 class="pgroup">2 · Cada día · Every day</h2>
     <section class="box" id="pending-box">
       <h3>Waiting for approval · Compras por aprobar</h3>
       <p class="hint">Check that you received the payment, then press ✔. · Mira que llegó el dinero y pulsa ✔.</p>
       <ul id="pending"></ul>
     </section>
-    <section class="box">
+    <section id="chats" class="box"></section>
+    <section id="frames-admin" class="box"></section>
+    <h2 class="pgroup">3 · VIP y personas · VIP and people</h2>
+    <section class="box" id="grant-box">
+      <h3>Give VIP · Dar VIP</h3>
+      <p class="hint">Write the exact VRChat name. The world gives the role by itself within a few minutes. · Escribe el nombre exacto de VRChat. El mundo da el rol solo en unos minutos.</p>
+      <form id="grantform" class="stack" autocomplete="off">
+        <label for="g-name">VRChat name · Nombre de VRChat</label>
+        <input id="g-name" maxlength="64" required>
+        <label for="g-plan">Role · Rol</label>
+        <select id="g-plan"><option value="vip">VIP — 24 hours · 24 horas</option><option value="premium">VIP Premium — 30 days · 30 días</option></select>
+        <button class="btn hot">Give · Dar</button>
+      </form>
+      <p class="hint">VIP Premium can gift a normal VIP (24 hours) to one person at a time inside the world. · El VIP Premium puede regalar un VIP normal (24 horas) a una persona a la vez dentro del mundo.</p>
+    </section>
+    <section class="box" id="active-box">
       <h3>Active VIPs · VIP activos</h3>
       <p class="hint">“Remove” takes the role away. “Publish list again” is only for when the world did not get a change. · «Remove» quita el rol. «Publish list again» es solo por si el mundo no recibió un cambio.</p>
       <ul id="active"></ul>
       <button id="publish" class="btn ghost" type="button">Publish list again · Publicar otra vez</button>
     </section>
-    <section class="box">
-      <h3>How you get paid · Cómo te pagan</h3>
-      <p class="hint">Links or accounts the buyers see to pay for VIP. · Enlaces o cuentas que ven los compradores para pagar el VIP.</p>
-      <form id="payform"></form>
+    <section class="box" id="members-box">
+      <h3>Paid $1 · Han pagado $1</h3>
+      <ul id="members"></ul>
     </section>
-    <section id="chats" class="box"></section>
     <section id="admin-only" class="box stack" hidden>
       <h3>Site creator</h3>
       <p class="hint">Owner email: <b id="owner-now"></b></p>
