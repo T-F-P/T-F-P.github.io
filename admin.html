@@ -50,7 +50,7 @@
   </form>
 
   <div id="panel" hidden>
-    <nav class="paylangs panelnav"><a href="#guide-box">📖 Guía · Guide</a><a href="#paypal-box">💳 PayPal</a><a href="#card-box">💳 Tarjeta · Card</a><a href="#pay-box">🏦 Cobros · Payments</a><a href="#prices-box">💲 Precios · Prices</a><a href="#sales-box">🤖 Ventas · Sales</a><a href="#pending-box">✔ Compras · Purchases</a><a href="#chats">💬 Privado · Private</a><a href="#forum-box">🌐 Público · Public</a><a href="#frames-admin">🖼 Cuadros · Frames</a><a href="#grant-box">👑 Dar VIP · Give VIP</a><a href="#active-box">⭐ VIP activos · Active VIPs</a><a href="#members-box">👥 Entradas · Entries</a><a href="#help-box">🆘 Ayuda · Help</a></nav>
+    <nav class="paylangs panelnav"><a href="#robot-box">🤖 Robot</a><a href="#guide-box">📖 Guía · Guide</a><a href="#paypal-box">💳 PayPal</a><a href="#card-box">💳 Tarjeta · Card</a><a href="#pay-box">🏦 Cash App y otros · and more</a><a href="#prices-box">💲 Precios · Prices</a><a href="#sales-box">🤖 Ventas · Sales</a><a href="#pending-box">✔ Compras · Purchases</a><a href="#chats">💬 Privado · Private</a><a href="#forum-box">💡 Sugerencias · Suggestions</a><a href="#frames-admin">🖼 Cuadros · Frames</a><a href="#promo-box">🎉 Ofertas y regalos · Offers</a><a href="#grant-box">👑 Dar VIP · Give VIP</a><a href="#active-box">⭐ VIP activos · Active VIPs</a><a href="#members-box">👥 Entradas · Entries</a><a href="#help-box">🆘 Ayuda · Help</a></nav>
     <section id="admin-only" class="box stack" hidden>
       <h3>🛡 Creador: ayuda y emergencias</h3>
       <p id="lock-state" class="ppstate"></p>
@@ -77,6 +77,7 @@
       <p class="hint">El correo anterior pierde el acceso, se desbloquea el panel y se envía la invitación al nuevo.</p>
       <h4>Últimos cambios</h4><ul id="loglist"></ul>
     </section>
+    <section class="box" id="robot-box"></section>
     <section class="box" id="guide-box"></section>
     <h2 class="pgroup">1 · Para empezar · Set up</h2>
     <section class="box" id="paypal-box">
@@ -105,7 +106,7 @@
       </form>
     </section>
     <section class="box" id="card-box">
-      <h3>💳 Tarjeta → tu banco · Card → your bank</h3>
+      <h3>💳 Tarjeta y Cash App → tu banco · Card and Cash App → your bank</h3>
       <p id="st-state" class="ppstate"></p>
       <p id="st-owner" class="hint" hidden>Solo el dueño puede conectarlo. · Only the owner can connect it.</p>
       <form id="st-form" class="stack" autocomplete="off">
@@ -116,6 +117,7 @@
             <li>Lee sus normas antes: <a href="https://stripe.com/legal/restricted-businesses" target="_blank" rel="noopener">negocios no permitidos</a>. No aceptan venta de contenido para adultos. Describe con verdad lo que vendes. · Read their rules first. They do not accept selling adult content. Describe truthfully what you sell.</li>
             <li>Entra en <a href="https://dashboard.stripe.com/apikeys" target="_blank" rel="noopener">Claves API</a>, crea una clave restringida y en «Checkout Sessions» elige «Write». · Open API keys, create a restricted key and set “Checkout Sessions” to “Write”.</li>
             <li>Copia la clave (empieza por rk_live_) y pégala aquí. · Copy the key (starts with rk_live_) and paste it here.</li>
+            <li><b>Cash App:</b> en Stripe, abre Settings → Payment methods y activa «Cash App Pay» (solo cuentas de EE. UU. y precios en dólares). Si no la tienes, pon tu $cashtag en «Cómo te pagan». · In Stripe, open Settings → Payment methods and turn on “Cash App Pay” (US accounts, prices in dollars). If not, write your $cashtag in “How you get paid”.</li>
           </ol>
         </details>
         <label for="st-key">Clave de Stripe · Stripe key</label>
@@ -127,25 +129,26 @@
     </section>
     <section class="box" id="pay-box">
       <h3>How you get paid · Cómo te pagan</h3>
-      <p class="hint">Links or accounts the buyers see to pay for VIP. · Enlaces o cuentas que ven los compradores para pagar el VIP.</p>
+      <p class="hint">Cash App ($cashtag), PayPal.Me, bank… Buyers see them for the $1 entry and for purchases. You approve these by hand. · Cash App ($cashtag), PayPal.Me, banco… Se ven para la entrada de $1 y las compras. Estos los apruebas tú a mano.</p>
       <form id="payform"></form>
     </section>
     <section class="box" id="prices-box"></section>
     <h2 class="pgroup">2 · Cada día · Every day</h2>
     <section class="box" id="sales-box">
       <h3>🤖 Ventas · Sales</h3>
-      <p class="hint">PayPal y tarjeta se comprueban solos y dan el VIP. ⚠ = hay que mirar esa venta. · PayPal and card are checked by themselves and give the VIP. ⚠ = look at that sale.</p>
+      <p class="hint">PayPal, tarjeta y Cash App (por Stripe) se comprueban solos. ⚠ = hay que mirar esa venta. · PayPal, card and Cash App (through Stripe) are checked by themselves. ⚠ = look at that sale.</p>
       <ul id="sales"></ul>
     </section>
     <section class="box" id="pending-box">
       <h3>Waiting for approval · Compras por aprobar</h3>
-      <p class="hint">Check that you received the payment, then press ✔. · Mira que llegó el dinero y pulsa ✔.</p>
+      <p class="hint">💰 = the payment is already confirmed. The rest: check that the money arrived, then press ✔. · 💰 = el pago ya está confirmado. En los demás, mira que llegó el dinero y pulsa ✔.</p>
       <ul id="pending"></ul>
     </section>
     <section id="chats" class="box"></section>
-    <section class="box" id="forum-box"><h3>🌐 Chat público · Public chat</h3><div id="forum"></div></section>
+    <section class="box" id="forum-box"><h3>💡 Sugerencias (chat público) · Suggestions (public chat)</h3><div id="forum"></div></section>
     <section id="frames-admin" class="box"></section>
     <h2 class="pgroup">3 · VIP y personas · VIP and people</h2>
+    <section class="box" id="promo-box"></section>
     <section class="box" id="grant-box">
       <h3>Give VIP · Dar VIP</h3>
       <p class="hint">Write the exact VRChat name. The world gives the role by itself within a few minutes. · Escribe el nombre exacto de VRChat. El mundo da el rol solo en unos minutos.</p>
@@ -180,6 +183,8 @@
 <script src="pay-editor.js"></script>
 <script src="chat.js"></script>
 <script src="shop.js"></script>
+<script src="extras.js"></script>
+<script src="promo.js"></script>
 <script src="frames.js"></script>
 <script src="prices.js"></script>
 <script src="guide.js"></script>

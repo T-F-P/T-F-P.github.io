@@ -6,6 +6,7 @@ const ERRORS = {
   auth: "Wrong email or password.", code: "Wrong or expired code.", locked: "Too many wrong tries. Wait 15 minutes.",
   wait: "Wait a minute before asking for another code.", limit: "Too many requests today. Try tomorrow. · Demasiadas hoy. Prueba mañana.",
   weak: "The password needs at least 10 characters.", session: "Your session ended. Sign in again.",
+  noentries: "Nobody joined yet, or it was already drawn. · Nadie se ha apuntado o ya se sorteó.", full: "Too many. Delete an old one. · Hay demasiados. Borra uno viejo.",
   forbidden: "You do not have access.", stripekey: "Stripe did not accept that key. · Stripe no acepta esa clave.", paypalkeys: "PayPal did not accept those keys. Check them and the mode. · PayPal no acepta esas claves. Revísalas y el modo.", haspremium: "That person already has VIP Premium. · Esa persona ya tiene VIP Premium.", soldout: "That frame is already taken. · Ese cuadro ya está ocupado.", not_found: "That request no longer exists.", invalid: "Check the data."
 };
 const chats = chatOwner($("#chats"), () => token);
@@ -13,6 +14,7 @@ const frameBox = framesOwner($("#frames-admin"), () => token);
 const priceBox = ownerPrices($("#prices-box"), () => token, () => frameBox.load());
 const forumBox = forumView($("#forum"), () => token, true);
 ownerGuide($("#guide-box"));
+const paintPromo = ownerPromo($("#robot-box"), $("#promo-box"), (a, x) => send(a, x));
 const say = t => { $("#msg").textContent = t || ""; };
 const show = id => ["login", "step2", "forgot", "helpout", "panel"].forEach(x => { $("#" + x).hidden = x !== id; });
 
@@ -57,7 +59,7 @@ function row(text, buttons) {
 }
 
 let prices = { vip: "", premium: "" };
-const planName = p => p.plan === "frame" ? `Frame · Cuadro #${p.n} — ${p.price}` : `${p.plan === "premium" ? "VIP Premium" : "VIP"} ${p.price || prices[p.plan]}`.trim();
+const planName = p => p.plan === "entry" ? `🚪 Entrada · Entry $1 (${p.via})` : p.plan === "frame" ? `Frame · Cuadro #${p.n} — ${p.price}` : `${p.plan === "premium" ? "VIP Premium" : "VIP"} ${p.price || prices[p.plan]}`.trim();
 const day = s => new Date(s * 1000).toLocaleDateString();
 const moment = s => new Date(s * 1000).toLocaleString([], { dateStyle: "short", timeStyle: "short" });
 
@@ -74,24 +76,25 @@ function render(r, action) {
   const notes = { refund: " ⚠ cuadro ya vendido: devuelve el dinero · already sold: refund", publish: " ⚠ pulsa «Publicar otra vez» · press “Publish list again”" };
   $("#sales").replaceChildren(...r.sales.slice(0, 30).map(x => row(`${moment(x.t)} — ${x.what} → ${x.name} — ${x.price} — ${x.via}${notes[x.note] || ""}`, [])));
   if (!r.sales.length) $("#sales").append(row("Todavía no hay ventas. · No sales yet.", []));
-  $("#members").replaceChildren(...r.members.map(m => row(`${m.email} — ${day(m.date)} — PayPal ${m.id}`, [
+  $("#members").replaceChildren(...r.members.map(m => row(`${m.email} — ${day(m.date)} — ${m.id}`, [
     ["Remove", "no", "Remove access", () => confirm(`Remove access from ${m.email}? (This does not refund.)`) && send("memberRemove", { email: m.email })]
   ])));
   if (!r.members.length) $("#members").append(row("Nobody yet. · Nadie todavía.", []));
   prices = r.prices || prices;
-  $("#pending").replaceChildren(...r.pending.map(p => row(`${p.proof ? "📎 " : ""}${p.name} — ${planName(p)} — ${p.email} — ${day(p.date)}`, [
-    ["✔", "yes", "Approve", () => confirm(`Did you receive the payment from ${p.name}?`) && send("approve", { id: p.id })],
-    ["✖", "no", "Reject", () => confirm(`Reject ${p.name}?`) && send("reject", { id: p.id })]
+  $("#pending").replaceChildren(...r.pending.map(p => row(`${p.paid ? "💰 " : p.proof ? "📎 " : ""}${p.name} — ${planName(p)} — ${p.email} — ${day(p.date)}`, [
+    ["✔", "yes", "Approve", () => confirm(p.paid ? `El pago está confirmado (${p.via}). ¿Aprobar? · Payment confirmed. Approve?\n${p.name}` : `¿Te llegó el pago de ${p.name}? · Did you receive the payment?`) && send("approve", { id: p.id })],
+    ["✖", "no", "Reject", () => confirm(p.paid ? `⚠ ${p.name} YA PAGÓ ${p.price}. Si rechazas, devuélvele el dinero desde ${p.via}. ¿Rechazar? · Already paid: refund it. Reject?` : `¿Rechazar a ${p.name}? · Reject?`) && send("reject", { id: p.id })]
   ])));
   if (!r.pending.length) $("#pending").append(row("Nobody is waiting.", []));
   $("#active").replaceChildren(...r.active.map(a => row(`${a.name} — ${a.plan === "premium" ? "VIP Premium" : "VIP"} — until ${moment(a.exp)}`, [
     ["Remove", "no", "Remove VIP", () => confirm(`Remove VIP from ${a.name}?`) && send("revoke", { name: a.name })]
   ])));
   if (!r.active.length) $("#active").append(row("No active VIPs.", []));
+  paintPromo(r);
   $("#admin-only").hidden = r.role !== "admin";
   $("#help-box").hidden = r.role === "admin";
   if (r.role === "admin") renderCreator(r);
-  if (action !== "refresh" && action !== "approve" && action !== "reject") renderPay(r.pay);
+  if (action !== "refresh" && action !== "approve" && action !== "reject" && !action.startsWith("promo")) renderPay(r.pay);
 }
 
 // Zona del creador: bloqueo, peticiones de ayuda y registro de cambios

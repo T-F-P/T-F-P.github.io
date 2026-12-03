@@ -29,6 +29,7 @@ function framesPublic(box) {
   let taken = new Map(), off = new Set(), one = {}, sizes = {}, per = "", onlyFree = false, only = "";
   const link = document.querySelector("#nav-frames");
   const cost = n => one[n] || sizes[frameSize(n)] || "";
+  const tag = (k, price, tail) => { const s = frameEl("strong"); if (price) priceTag(s, k, price, tail); else { s.className = "pricesoon"; s.textContent = framesLang().soon; } return s; };
 
   function draw() {
     const t = framesLang(), when = per ? " " + t[per] : "";
@@ -39,7 +40,7 @@ function framesPublic(box) {
       const list = frameOfSize(k).filter(n => !off.has(n)), free = list.filter(n => !taken.has(n)).length;
       return list.length ? frameEl("button", { type: "button", className: "sizecard" + (only === k ? " on" : ""), onclick: () => { only = only === k ? "" : k; draw(); box.querySelector(".framefilter").scrollIntoView({ block: "center" }); } },
         frameEl("img", { loading: "lazy", alt: "", src: `img/frames/${frameFile(FRAME_PIC[k])}` }), frameEl("h3", { textContent: t[k] }), frameEl("small", { textContent: FRAME_DIM[k] }),
-        frameEl("strong", { className: sizes[k] ? "" : "pricesoon", textContent: sizes[k] ? sizes[k] + when : t.soon }), frameEl("span", { textContent: `${free} ${t.freen} / ${list.length}` })) : "";
+        tag(k, sizes[k], when), frameEl("span", { textContent: `${free} ${t.freen} / ${list.length}` })) : "";
     }));
     const groups = FRAME_AREAS.map(([from, to, area]) => {
       const cards = [];
@@ -52,9 +53,9 @@ function framesPublic(box) {
         const card = frameEl("article", { className: "framecard" + (used ? " used" : "") },
           frameEl("b", { textContent: "#" + n }), img, frameEl("small", { textContent: `${t[frameSize(n)]} · ${FRAME_DIM[frameSize(n)]}` }));
         if (used) card.append(frameEl("span", { textContent: t.taken }));
-        else card.append(frameEl("strong", { className: price ? "" : "pricesoon", textContent: price ? price + when : t.soon }),
+        else card.append(tag(frameSize(n), price, when),
           frameEl("button", { type: "button", className: "btn gold", textContent: price ? t.buy : t.askprice, onclick: () => {
-            if (price) openBuy("frame", n, `${t.nav} #${n} · ${t[frameSize(n)]} — ${price}${when}`);
+            if (price) openBuy("frame", n, `${t.nav} #${n} · ${t[frameSize(n)]} — ${finalCost(frameSize(n), price)}${when}`);
             else askOwner(`${t.draft} ${n}`);
           } }));
         cards.push(card);
@@ -72,6 +73,7 @@ function framesPublic(box) {
     try {
       const text = await (await fetch("frames.txt?t=" + Math.floor(Date.now() / 60000))).text();
       if (text.startsWith("TFPFRAMES1")) {
+        readOffers(text);
         taken = new Map(); off = new Set(); one = {}; sizes = {};
         for (const line of text.split("\n").slice(1)) {
           const [a, b, c] = line.trim().split("\t");

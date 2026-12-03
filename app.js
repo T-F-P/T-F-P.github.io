@@ -47,7 +47,7 @@ function signOut() {
   account = null;
   localStorage.removeItem("account");
 }
-const failText = error => ["names", "haspremium"].includes(error) ? shopLang()[error === "names" ? "names" : "has"] : ["soldout", "noprice"].includes(error) ? framesLang()[error === "soldout" ? "taken" : "soon"] : text({ code: "acc_badcode", wait: "acc_wait", limit: "acc_limit", taken: "acc_taken" }[error] || "reg_err");
+const failText = error => ["email", "full"].includes(error) ? xLang()[error === "email" ? "badmail" : "full"] : ["names", "haspremium"].includes(error) ? shopLang()[error === "names" ? "names" : "has"] : ["soldout", "noprice"].includes(error) ? framesLang()[error === "soldout" ? "taken" : "soon"] : text({ code: "acc_badcode", wait: "acc_wait", limit: "acc_limit", taken: "acc_taken" }[error] || "reg_err");
 
 async function submit(form, data, done) {
   const button = form.querySelector("button");
@@ -67,7 +67,7 @@ async function submit(form, data, done) {
 const bindBuy = () => $$(".buy").forEach(b => b.addEventListener("click", () => {
   const cost = planPrice[b.dataset.key];
   if (!cost) { askOwner(`${framesLang().askdraft} ${b.dataset.plan}`); return; }   // sin precio: se pregunta por el chat
-  openBuy(b.dataset.key, 0, `${b.dataset.plan} — ${cost}`);
+  openBuy(b.dataset.key, 0, `${b.dataset.plan} — ${finalCost(b.dataset.key, cost)}`);
 }));
 const planPrice = { vip: "", premium: "" };
 const askOwner = draft => { window.chatDraft = draft; document.querySelector("#chat-open")?.click(); };
@@ -151,9 +151,10 @@ const loadPrices = async () => {
   try {
     const text = await (await fetch("frames.txt?t=" + Math.floor(Date.now() / 60000))).text();
     if (!text.startsWith("TFPFRAMES1")) return;
+    readOffers(text);
     for (const line of text.split("\n")) {
       const [key, value] = line.trim().split("\t");
-      if (key === "vip" || key === "premium") { planPrice[key] = value || ""; if (value) { const e = $(`[data-price="${key}"]`); e.textContent = value; e.classList.remove("pricesoon"); } }
+      if (key === "vip" || key === "premium") { planPrice[key] = value || ""; if (value) { const e = $(`[data-price="${key}"]`); priceTag(e, key, value); e.classList.remove("pricesoon"); } }
     }
   } catch {}
 };

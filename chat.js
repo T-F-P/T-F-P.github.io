@@ -62,7 +62,7 @@ function chatBuyer() {
   new MutationObserver(label).observe(document.documentElement, { attributeFilter: ["lang"] });
   let email = "", timer = 0;
 
-  const errorText = (t, e) => t["e_" + e] || t.e_net;
+  const errorText = (t, e) => e === "links" ? xLang().privlink : e === "email" ? xLang().badmail : t["e_" + e] || t.e_net;
   const call = async data => { try { return await api(data); } catch { return { ok: false, error: "net" }; } };
 
   function frame(...kids) {

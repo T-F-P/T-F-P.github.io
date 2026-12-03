@@ -49,14 +49,16 @@
         <li data-i="gate_2">Everything for sale: VIP, VIP Premium and the 74 picture frames</li>
         <li data-i="gate_3">Prices, payment and private chat with the owner</li>
       </ul>
-      <p class="entry" data-i="gate_fee">Entry: $1 USD, one single payment with PayPal / 💳.</p>
+      <p class="entry" data-i="gate_fee">Entry: $1 USD, one single payment with PayPal / 💳 / Cash App.</p>
       <label class="adult"><input id="adult" type="checkbox"> <span data-i="gate_adult">I am 18 or older and I want to see 18+ content.</span></label>
+      <label class="adult"><input id="agree" type="checkbox"> <span><span id="agree-text"></span> <a class="plink" id="agree-link" href="privacy.html" target="_blank"></a></span></label>
       <div id="gate-in" class="stack">
         <div id="g-google" hidden></div>
         <button id="g-github" class="btn ghost" type="button" data-i="gate_github" hidden>Continue with GitHub</button>
         <form id="gate-mail" class="stack">
           <label for="gm" data-i="gate_mail">Your email (Google or any other)</label>
           <input id="gm" type="email" maxlength="120" autocomplete="email" required>
+          <input id="gm-web" class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="btn hot" data-i="acc_send">Send me a code</button>
         </form>
         <form id="gate-code" class="stack" hidden>
@@ -67,9 +69,9 @@
         </form>
       </div>
       <button id="gate-go" class="btn hot" type="button" data-i="gate_go" hidden>Enter</button>
-      <div id="gate-pay" hidden><p data-i="gate_paynow">Last step: pay $1 with PayPal / 💳. The door opens by itself.</p><div id="paypal"></div><button id="gate-card" class="btn gold" type="button" hidden></button></div>
+      <div id="gate-pay" hidden><p data-i="gate_paynow">Last step: pay $1 with PayPal / 💳 / Cash App. The door opens by itself.</p><div id="paypal"></div><button id="gate-card" class="btn gold" type="button" hidden></button><div id="gate-manual"></div></div>
       <p id="gate-msg" role="status"></p>
-      <p class="note" data-i="gate_priv">We keep your email only to sign you in and manage your purchases. Ask the owner to delete it whenever you like.</p>
+      <p class="note" data-i="gate_priv">We keep your email only to sign you in and manage your purchases. You can delete it yourself under “My data”.</p>
     </div>
   </section>
   <div id="inside" hidden></div>
@@ -78,7 +80,7 @@
 <footer>
   <div class="logo">The Forbidden Palace</div>
   <p data-i="foot">A fan-made VRChat community. Not affiliated with VRChat Inc. Adults only (18+).</p>
-  <p><a href="admin.html">Owner</a></p>
+  <p><a href="privacy.html">Privacy · Protección de datos</a> · <a href="admin.html">Owner</a></p>
 </footer>
 
 <button id="music" aria-label="Music" aria-pressed="false" title="Music">♫</button>
@@ -127,6 +129,7 @@
 <script src="app.js"></script>
 <script src="chat.js"></script>
 <script src="shop.js"></script>
+<script src="extras.js"></script>
 <script src="frames.js"></script>
 <script src="gate.js"></script>
 <script src="music.js"></script>

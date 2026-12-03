@@ -22,6 +22,18 @@ const GUIDE = {
     ["✔ Aprobar una compra", "#pending-box", "Ir a compras", [
       "Las ventas con PayPal y tarjeta en la tienda se aprueban solas: mira «Ventas». Esto es para otros pagos. Primero mira en tu cuenta si llegó el dinero.",
       "Si llegó, pulsa ✔. El VIP se da solo; un cuadro queda reservado para quien lo pagó y te falta ponerle la imagen. Si no llegó, pulsa ✖."]],
+    ["🤖 Avisos y aprobar pagos", "#robot-box", "Ir al robot", [
+      "Cuando alguien paga, el robot te manda un correo. Entra en la web y mira «El robot te cuenta».",
+      "Elige «Dar el VIP solo» o «Lo apruebo yo». Con la segunda, nada se entrega hasta que pulses ✔.",
+      "💰 significa que el pago está confirmado. Si no lleva 💰, mira tú en Cash App o en tu banco.",
+      "Para que el robot encuentre pagos de PayPal por su número: en developer.paypal.com abre tu App y activa «Transaction Search»."]],
+    ["💵 Cobrar con Cash App", "#pay-box", "Ir a cobros", [
+      "Fácil: escribe tu $cashtag en «Cómo te pagan». La gente te paga y tú apruebas.",
+      "Automático: en Stripe activa «Cash App Pay» (solo cuentas de Estados Unidos)."]],
+    ["🎉 Ofertas, códigos y sorteos", "#promo-box", "Ir a ofertas", [
+      "Oferta: elige qué rebajas, cuánto y hasta cuándo. Termina sola.",
+      "Código: créalo, cópialo y dáselo a quien gane un premio.",
+      "Sorteo: la gente se apunta gratis. Pulsa «Sortear» y el ganador recibe su VIP."]],
     ["💬 Contestar mensajes", "#chats", "Ir al chat", [
       "Aquí escriben los clientes, por ejemplo para pedir un cuadro.",
       "Abre la conversación, escribe tu respuesta y envíala."]],
@@ -69,6 +81,18 @@ const GUIDE = {
     ["✔ Approve a purchase", "#pending-box", "Go to purchases", [
       "PayPal and card sales in the shop are approved by themselves: see “Sales”. This is for other payments. First check that the money arrived.",
       "If it did, press ✔. VIP is given by itself; a frame is kept for its buyer and you only add the picture. If not, press ✖."]],
+    ["🤖 Notices and approving payments", "#robot-box", "Go to robot", [
+      "When someone pays, the robot emails you. Open the website and look at “The robot says”.",
+      "Choose “Give VIP by itself” or “I approve it”. With the second one, nothing is given until you press ✔.",
+      "💰 means the payment is confirmed. Without 💰, check Cash App or your bank yourself.",
+      "So the robot can find PayPal payments by their number: open your App in developer.paypal.com and turn on “Transaction Search”."]],
+    ["💵 Get paid with Cash App", "#pay-box", "Go to payments", [
+      "Easy: write your $cashtag in “How you get paid”. People pay you and you approve.",
+      "Automatic: turn on “Cash App Pay” in Stripe (US accounts only)."]],
+    ["🎉 Offers, codes and giveaways", "#promo-box", "Go to offers", [
+      "Offer: choose what, how much and until when. It ends by itself.",
+      "Code: create it, copy it and give it to a winner.",
+      "Giveaway: people join for free. Press “Draw” and the winner gets the VIP."]],
     ["💬 Answer messages", "#chats", "Go to chat", [
       "Customers write here, for example to ask for a frame.",
       "Open the conversation, write your answer and send it."]],

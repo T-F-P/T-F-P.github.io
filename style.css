@@ -209,3 +209,14 @@ button.framecard{cursor:pointer}
 .forumtools{display:flex;gap:12px;flex-wrap:wrap}.forumtools .link{font-size:.8rem;padding:0}
 #buy details{text-align:left}#buy details[hidden],#gate-card[hidden]{display:none}
 #forum form[hidden],.chatbox input[hidden],#forum input[hidden]{display:none}
+
+.trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.plink{color:var(--blue);text-decoration:underline}
+.oldprice{opacity:.55;font-size:.75em}.offertag{display:block;color:var(--gold);font-size:.8rem;font-weight:700;line-height:1.3}
+.giftcard{max-width:520px;margin:0 auto 18px;padding:18px 20px;border:1px solid var(--purple);border-radius:16px;background:rgba(0,0,0,.35)}
+.giftcard input,.promofield input,.promofield select,#gate-manual input,#gate-manual select{width:100%}
+.gifthead{text-align:center;margin:18px 0}.center{text-align:center}
+.promofield{display:grid;gap:4px;text-align:left}.robotlist li{margin:6px 0}
+.legal section{text-align:left}.legal h3{margin:18px 0 6px}.legal p{margin:6px 0}
+#promo-box h4,#robot-box h4{margin-top:18px}
+.promofield select,#gate-manual select{padding:12px;border-radius:12px;background:#12071c;color:var(--text);border:1px solid var(--purple);font:inherit}

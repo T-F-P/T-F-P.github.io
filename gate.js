@@ -4,7 +4,13 @@
   const adult = $("#adult");
   adult.checked = sessionStorage.getItem("adult") === "1";
   adult.addEventListener("change", () => { sessionStorage.setItem("adult", adult.checked ? "1" : "0"); msg(); });
-  const okAdult = () => { if (!adult.checked) msg(text("gate_need")); return adult.checked; };
+  const agree = $("#agree");
+  agree.checked = sessionStorage.getItem("agree") === "1";
+  agree.addEventListener("change", () => { sessionStorage.setItem("agree", agree.checked ? "1" : "0"); msg(); });
+  const agreeText = () => { $("#agree-text").textContent = xLang().agree; $("#agree-link").textContent = xLang().policy; };
+  agreeText();
+  new MutationObserver(agreeText).observe(document.documentElement, { attributeFilter: ["lang"] });
+  const okAdult = () => { if (!adult.checked) msg(text("gate_need")); else if (!agree.checked) msg(xLang().needagree); return adult.checked && agree.checked; };
   let entered = false;
 
   function forms() {
@@ -20,10 +26,10 @@
     $("#gate").hidden = true; $("#inside").hidden = false; $("#menu").hidden = false;
     $("#hero-in").href = "#vip"; $("#hero-in").dataset.i = "hero_vip"; $("#hero-in").innerHTML = text("hero_vip");
     bindBuy(); bindGrid(); bindReveal(); loadPrices();
-    chatBuyer(); framesPublic($("#frames"));
+    chatBuyer(); framesPublic($("#frames")); insideExtras($("#inside"));
     const out = document.createElement("button");
     out.className = "link"; out.type = "button"; out.dataset.i = "acc_out"; out.innerHTML = text("acc_out");
-    out.addEventListener("click", async () => { const t = account && account.token; localStorage.removeItem("account"); sessionStorage.removeItem("adult"); if (t) await api({ action: "logout", token: t }).catch(() => {}); location.reload(); });
+    out.addEventListener("click", async () => { const t = account && account.token; localStorage.removeItem("account"); ["adult", "agree"].forEach(k => sessionStorage.removeItem(k)); if (t) await api({ action: "logout", token: t }).catch(() => {}); location.reload(); });
     $("#menu").append(out);
   }
   // accept = la persona acaba de marcar la casilla 18+
@@ -31,7 +37,7 @@
     if (!account || entered) return;
     msg("…");
     try {
-      if (accept) await api({ action: "adult", token: account.token, yes: true });
+      if (accept) await api({ action: "adult", token: account.token, yes: true, privacy: agree.checked });
       const r = await api({ action: "content", token: account.token });
       if (r.ok) { msg(); open(r.html); return; }
       if (r.error === "session") { account = null; localStorage.removeItem("account"); msg(); }
@@ -48,7 +54,8 @@
     if (payReady) return;
     payReady = true;
     const c = await api({ action: "config" }).catch(() => ({}));
-    if (!c.paypal && !c.card) { payReady = false; msg(text("pay_off")); return; }
+    const manual = await entryManual($("#gate-manual"), () => { msg(); enter(false); });
+    if (!c.paypal && !c.card) { payReady = false; if (!manual) msg(text("pay_off")); return; }
     if (c.card) {
       const b = $("#gate-card");
       b.textContent = shopLang().card + " — $1"; b.hidden = false;
@@ -76,14 +83,14 @@
     account = { token: r.token, email: r.email };
     localStorage.setItem("account", JSON.stringify(account));
     forms();
-    enter(adult.checked);
+    enter(adult.checked && agree.checked);
   }
   const call = async (data, done) => { msg("…"); try { const r = await api(data); done(r); } catch { msg(text("reg_err")); } };
 
   $("#gate-mail").addEventListener("submit", e => {
     e.preventDefault();
     if (!okAdult()) return;
-    call({ action: "userCode", email: $("#gm").value }, r => {
+    call({ action: "userCode", email: $("#gm").value, web: $("#gm-web").value }, r => {
       if (!r.ok) { msg(failText(r.error)); return; }
       msg(); $("#gate-mail").hidden = true; $("#gate-code").hidden = false; $("#gc").focus();
     });
