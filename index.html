@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Forbidden Palace — VRChat nightclub · VIP & VIP Premium</title>
-<meta name="description" content="The Forbidden Palace (TFP), a neon nightclub world in VRChat. Adults only (18+). Register to see inside.">
-<meta property="og:title" content="The Forbidden Palace — VRChat nightclub">
+<title>TFP — VRChat nightclub · VIP & VIP Premium</title>
+<meta name="description" content="TFP, a neon nightclub world in VRChat. Adults only (18+). Register to see inside.">
+<meta property="og:title" content="TFP — VRChat nightclub">
 <meta property="og:image" content="img/lobby.jpg">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -14,7 +14,7 @@
 <canvas id="sparks" aria-hidden="true"></canvas>
 
 <header class="nav">
-  <a class="logo" href="#top">The Forbidden Palace</a>
+  <a class="logo" href="#top"><svg class="mini" viewBox="0 0 40 30" aria-hidden="true"><path d="M4 26 L2 7 L12 15 L20 2 L28 15 L38 7 L36 26 Z"/></svg>TFP</a>
   <nav id="menu" hidden>
     <a href="#club" data-i="nav_club">The Club</a>
     <a href="#vip" data-i="nav_vip">VIP</a><a href="#frames" id="nav-frames">VIP frames</a>
@@ -32,7 +32,24 @@
     </div>
     <div class="hero-text">
       <span class="badge">18+ · VRChat · PC &amp; Quest</span>
-      <h1>The Forbidden <em>Palace</em></h1>
+      <h1 class="tfp-title"><button id="tfp" type="button" aria-label="TFP" title="TFP">
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <defs>
+            <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#ffd36b"/><stop offset="1" stop-color="#d98a1c"/></linearGradient>
+            <linearGradient id="gNeon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d48bff"/><stop offset="1" stop-color="#8a2dff"/></linearGradient>
+          </defs>
+          <g class="neon">
+            <path class="line" d="M200 352 C120 300 62 240 66 176 C69 130 112 104 152 118 C178 127 192 144 200 160 C208 144 222 127 248 118 C288 104 331 130 334 176 C338 240 280 300 200 352 Z"/>
+            <path class="line" d="M92 128 C62 108 52 72 66 34 C76 66 94 84 122 92 C112 100 100 114 92 128 Z"/>
+            <path class="line" d="M308 128 C338 108 348 72 334 34 C324 66 306 84 278 92 C288 100 300 114 308 128 Z"/>
+            <path class="line key" d="M200 268 a15 15 0 1 1 -.1 0 M200 298 V334 M200 318 h12 M200 330 h9"/>
+          </g>
+          <g class="crown"><path d="M146 112 L134 46 L170 78 L200 24 L230 78 L266 46 L254 112 Z" fill="url(#gGold)"/><path d="M147 122 H253" stroke="#ffc24d" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="134" cy="42" r="8"/><circle cx="200" cy="18" r="10"/><circle cx="266" cy="42" r="8"/><path class="gem" d="M200 72 l14 18 -14 18 -14 -18 Z"/></g>
+          <path class="band" d="M18 178 H382 L362 214 L382 250 H18 L38 214 Z"/>
+          <g class="letters"><text x="122" y="240">T</text><text x="200" y="240">F</text><text x="278" y="240">P</text></g>
+        </svg>
+      </button></h1>
       <p data-i="hero_sub">Neon nights, live dancers and a VIP world of your own.</p>
       <div class="cta">
         <a class="btn hot" id="hero-in" href="#gate" data-i="gate_btn">Register to enter (18+)</a>
@@ -86,7 +103,7 @@
 </main>
 
 <footer>
-  <div class="logo">The Forbidden Palace</div>
+  <div class="logo"><svg class="mini" viewBox="0 0 40 30" aria-hidden="true"><path d="M4 26 L2 7 L12 15 L20 2 L28 15 L38 7 L36 26 Z"/></svg>TFP</div>
   <p data-i="foot">A fan-made VRChat community. Not affiliated with VRChat Inc. Adults only (18+).</p>
   <p><a href="privacy.html">Privacy · Protección de datos</a> · <a href="admin.html">Owner</a></p>
 </footer>
@@ -140,6 +157,7 @@
 <script src="extras.js"></script>
 <script src="frames.js"></script>
 <script src="gate.js"></script>
+<script src="logo.js"></script>
 <script src="music.js"></script>
 </body>
 </html>
