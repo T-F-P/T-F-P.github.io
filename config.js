@@ -1,7 +1,7 @@
 // Dirección del servidor: en este PC el de pruebas; publicada, el de Google Apps Script.
 const API_URL = ["localhost", "127.0.0.1"].includes(location.hostname)
   ? "/api"
-  : "PEGAR-AQUI-LA-DIRECCION-DEL-SERVIDOR";
+  : "https://script.google.com/macros/s/AKfycbyZ7GHPluygyZWiGwtp5eoeq1a6C1e0PaT6V94e5QK4x8BNFQTjezG2DeRftL5S96sLRA/exec";
 
 async function api(data) {
   const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) });
