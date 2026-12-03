@@ -22,6 +22,7 @@
     <input id="password" type="password" autocomplete="current-password" required>
     <button class="btn hot">Continue</button>
     <button id="forgot-open" class="link" type="button">First time or forgot password</button>
+    <button id="out-open" class="link" type="button">No puedo entrar: pedir ayuda · I cannot sign in: ask for help</button>
   </form>
 
   <form id="step2" class="box stack" hidden>
@@ -40,8 +41,41 @@
     <button id="forgot-close" class="link" type="button">Back</button>
   </form>
 
+  <form id="helpout" class="box stack" hidden>
+    <p class="hint">Escribe un correo donde podamos contestarte y qué pasa. No pongas contraseñas ni códigos. · Write an email where we can answer you and what happens. Do not write passwords or codes.</p>
+    <input id="out-email" type="email" placeholder="Email" required>
+    <textarea id="out-text" maxlength="500" rows="4" required aria-label="Message"></textarea>
+    <button class="btn hot">Enviar · Send</button>
+    <button id="out-close" class="link" type="button">Volver · Back</button>
+  </form>
+
   <div id="panel" hidden>
-    <nav class="paylangs panelnav"><a href="#guide-box">📖 Guía · Guide</a><a href="#paypal-box">💳 PayPal</a><a href="#pay-box">🏦 Cobros · Payments</a><a href="#prices-box">💲 Precios · Prices</a><a href="#pending-box">✔ Compras · Purchases</a><a href="#chats">💬 Chat</a><a href="#frames-admin">🖼 Cuadros · Frames</a><a href="#grant-box">👑 Dar VIP · Give VIP</a><a href="#active-box">⭐ VIP activos · Active VIPs</a><a href="#members-box">👥 Entradas · Entries</a></nav>
+    <nav class="paylangs panelnav"><a href="#guide-box">📖 Guía · Guide</a><a href="#paypal-box">💳 PayPal</a><a href="#pay-box">🏦 Cobros · Payments</a><a href="#prices-box">💲 Precios · Prices</a><a href="#pending-box">✔ Compras · Purchases</a><a href="#chats">💬 Chat</a><a href="#frames-admin">🖼 Cuadros · Frames</a><a href="#grant-box">👑 Dar VIP · Give VIP</a><a href="#active-box">⭐ VIP activos · Active VIPs</a><a href="#members-box">👥 Entradas · Entries</a><a href="#help-box">🆘 Ayuda · Help</a></nav>
+    <section id="admin-only" class="box stack" hidden>
+      <h3>🛡 Creador: ayuda y emergencias</h3>
+      <p id="lock-state" class="ppstate"></p>
+      <button id="lock" class="btn hot" type="button"></button>
+      <p class="hint">Bloquear saca al dueño del panel, no le deja entrar y para los cobros nuevos. La web se sigue viendo.</p>
+      <details><summary>Qué hacer si hackean al dueño</summary><ol class="steps">
+        <li>Pulsa «Bloquear todo».</li>
+        <li>Habla con esa persona por VRChat o Discord para saber que es ella. Nunca pidas su contraseña ni sus códigos.</li>
+        <li>Mira «Últimos cambios» y deshaz lo que no hizo.</li>
+        <li>Si cambiaron su PayPal, pulsa «Desconectar PayPal».</li>
+        <li>Si perdió el correo, pon su correo nuevo. Si lo conserva, pulsa «Quitar su contraseña» y después «Desbloquear».</li>
+        <li>Pídele que entre de nuevo, cree otra contraseña y conecte su PayPal.</li>
+      </ol></details>
+      <h4>Piden ayuda</h4><ul id="helplist"></ul>
+      <h4>Cuenta del dueño</h4>
+      <p class="hint">Correo actual: <b id="owner-now"></b></p>
+      <button id="kick" class="btn ghost" type="button">Quitar su contraseña y cerrar sus sesiones</button>
+      <button id="pp-kill" class="btn ghost" type="button">Desconectar PayPal</button>
+      <button id="invite" class="btn ghost" type="button">Enviarle la invitación</button>
+      <label for="new-owner">Correo nuevo del dueño</label>
+      <input id="new-owner" type="email" placeholder="correo@ejemplo.com">
+      <button id="set-owner" class="btn ghost" type="button">Cambiar el correo del dueño</button>
+      <p class="hint">El correo anterior pierde el acceso, se desbloquea el panel y se envía la invitación al nuevo.</p>
+      <h4>Últimos cambios</h4><ul id="loglist"></ul>
+    </section>
     <section class="box" id="guide-box"></section>
     <h2 class="pgroup">1 · Para empezar · Set up</h2>
     <section class="box" id="paypal-box">
@@ -106,12 +140,10 @@
       <h3>Paid $1 · Han pagado $1</h3>
       <ul id="members"></ul>
     </section>
-    <section id="admin-only" class="box stack" hidden>
-      <h3>Site creator</h3>
-      <p class="hint">Owner email: <b id="owner-now"></b></p>
-      <input id="new-owner" type="email" placeholder="New owner email">
-      <button id="set-owner" class="btn ghost" type="button">Change owner email</button>
-      <button id="invite" class="btn ghost" type="button">Send invitation to the owner</button>
+    <section class="box" id="help-box">
+      <h3>🆘 Pedir ayuda · Ask for help</h3>
+      <p class="hint">Si algo no funciona o crees que alguien entró en tu cuenta, escríbelo aquí. Le llega al creador de la web, que puede bloquear el panel y deshacer cambios. · If something fails or you think someone got into your account, write it here. The website creator gets it and can lock the panel and undo changes.</p>
+      <form id="helpform" class="stack"><textarea id="help-text" maxlength="500" rows="3" required aria-label="Message"></textarea><button class="btn hot">Enviar · Send</button></form>
     </section>
     <button id="logout" class="btn ghost" type="button">Log out · Salir</button>
   </div>

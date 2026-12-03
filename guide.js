@@ -39,7 +39,8 @@ const GUIDE = {
     ["No veo la imagen en el mundo", "Espera 10 minutos. En VRChat, la persona debe tener activada la opción «Allow Untrusted URLs» si su imagen no carga."],
     ["El enlace no funciona", "Tiene que abrir solo la imagen y empezar por https://. Lo más fácil es guardar la imagen y subirla como archivo."],
     ["La imagen sale cortada", "Se recorta lo que sobra para llenar el marco. Usa una imagen con la misma forma que el cuadro."],
-    ["Me saca del panel", "Por seguridad la sesión termina sola. Vuelve a entrar con tu correo, contraseña y código."]
+    ["Me saca del panel", "Por seguridad la sesión termina sola. Vuelve a entrar con tu correo, contraseña y código."],
+    ["Creo que me han hackeado", "Pide ayuda al final del panel o en la pantalla de entrada. El creador de la web puede bloquearlo todo, deshacer cambios y poner tu correo nuevo."]
   ] },
   en: { title: "Quick guide", lead: "Press what you want to do and follow the steps.", items: [
     ["💳 Connect PayPal", "#paypal-box", "Go to PayPal", [
@@ -80,7 +81,8 @@ const GUIDE = {
     ["I do not see the picture in the world", "Wait 10 minutes. In VRChat, the person must turn on “Allow Untrusted URLs” if the picture does not load."],
     ["The link does not work", "It must open only the picture and start with https://. The easiest way is to save the picture and upload it as a file."],
     ["The picture is cropped", "The extra part is cut so it fills the frame. Use a picture with the same shape as the frame."],
-    ["It signs me out", "For safety the session ends by itself. Sign in again with your email, password and code."]
+    ["It signs me out", "For safety the session ends by itself. Sign in again with your email, password and code."],
+    ["I think I was hacked", "Ask for help at the end of the panel or on the sign-in screen. The website creator can lock everything, undo changes and set your new email."]
   ] }
 };
 function ownerGuide(box) {

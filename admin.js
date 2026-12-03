@@ -2,8 +2,9 @@ const $ = s => document.querySelector(s);
 let token = sessionStorage.getItem("ownerToken") || "";
 let loginEmail = "";
 const ERRORS = {
+  paused: "The panel is locked for safety. Ask for help. · El panel está bloqueado por seguridad. Pide ayuda.",
   auth: "Wrong email or password.", code: "Wrong or expired code.", locked: "Too many wrong tries. Wait 15 minutes.",
-  wait: "Wait a minute before asking for another code.", limit: "Too many codes today. Try tomorrow.",
+  wait: "Wait a minute before asking for another code.", limit: "Too many requests today. Try tomorrow. · Demasiadas hoy. Prueba mañana.",
   weak: "The password needs at least 10 characters.", session: "Your session ended. Sign in again.",
   forbidden: "You do not have access.", paypalkeys: "PayPal did not accept those keys. Check them and the mode. · PayPal no acepta esas claves. Revísalas y el modo.", haspremium: "That person already has VIP Premium. · Esa persona ya tiene VIP Premium.", soldout: "That frame is already taken. · Ese cuadro ya está ocupado.", not_found: "That request no longer exists.", invalid: "Check the data."
 };
@@ -12,7 +13,7 @@ const frameBox = framesOwner($("#frames-admin"), () => token);
 const priceBox = ownerPrices($("#prices-box"), () => token, () => frameBox.load());
 ownerGuide($("#guide-box"));
 const say = t => { $("#msg").textContent = t || ""; };
-const show = id => ["login", "step2", "forgot", "panel"].forEach(x => { $("#" + x).hidden = x !== id; });
+const show = id => ["login", "step2", "forgot", "helpout", "panel"].forEach(x => { $("#" + x).hidden = x !== id; });
 
 async function call(data) {
   say("…");
@@ -80,8 +81,24 @@ function render(r, action) {
   ])));
   if (!r.active.length) $("#active").append(row("No active VIPs.", []));
   $("#admin-only").hidden = r.role !== "admin";
-  if (r.role === "admin") $("#owner-now").textContent = r.owner || "—";
+  $("#help-box").hidden = r.role === "admin";
+  if (r.role === "admin") renderCreator(r);
   if (action !== "refresh" && action !== "approve" && action !== "reject") renderPay(r.pay);
+}
+
+// Zona del creador: bloqueo, peticiones de ayuda y registro de cambios
+let isFrozen = false;
+function renderCreator(r) {
+  isFrozen = r.frozen;
+  $("#owner-now").textContent = r.owner || "—";
+  $("#lock-state").textContent = isFrozen ? "🔒 Bloqueado: el dueño no puede entrar y no se cobra." : "✔ Todo normal: el dueño puede entrar.";
+  $("#lock-state").className = "ppstate " + (isFrozen ? "bad" : "good");
+  $("#lock").textContent = isFrozen ? "Desbloquear" : "🔒 Bloquear todo";
+  $("#pp-kill").disabled = !r.paypal.connected;
+  $("#helplist").replaceChildren(...r.help.map(h => row(`${moment(h.t)} — ${h.from} (${h.inside ? "desde el panel" : "desde fuera, sin comprobar"}): ${h.text}`, [["✔", "yes", "Resuelto", () => send("helpDone", { id: h.id })]])));
+  if (!r.help.length) $("#helplist").append(row("Nadie ha pedido ayuda.", []));
+  $("#loglist").replaceChildren(...r.log.map(x => row(`${moment(x.t)} — ${x.who === "admin" ? "Tú" : "Dueño"}: ${x.what}`, x.undo ? [["Deshacer", "no", "Deshacer este cambio", () => confirm(`¿Dejarlo como estaba antes?\n${x.what}`) && send("undo", { id: x.id })]] : [])));
+  if (!r.log.length) $("#loglist").append(row("Todavía no hay cambios.", []));
 }
 
 function renderPay(pay) {
@@ -141,9 +158,24 @@ $("#pp-form").addEventListener("submit", async e => {
 });
 $("#pp-off").addEventListener("click", () => confirm("Disconnect PayPal? Nobody new can enter. · ¿Desconectar? Nadie nuevo podrá entrar.") && send("paypalOff"));
 $("#publish").addEventListener("click", () => send("publish"));
-$("#set-owner").addEventListener("click", () => confirm("Change the owner email? The old one loses access.") && send("setOwner", { owner: $("#new-owner").value }));
-$("#invite").addEventListener("click", () => confirm("Send the invitation email to the owner?") && send("invite"));
+$("#set-owner").addEventListener("click", () => confirm(`Poner ${$("#new-owner").value} como dueño y enviarle la invitación? El correo anterior pierde el acceso.`) && send("setOwner", { owner: $("#new-owner").value }));
+$("#invite").addEventListener("click", () => confirm("¿Enviar la invitación al dueño?") && send("invite"));
 $("#logout").addEventListener("click", () => { say(""); logout(); });
+$("#lock").addEventListener("click", () => confirm(isFrozen ? "¿Desbloquear el panel del dueño?" : "¿Bloquear? El dueño sale del panel y no se cobra a nadie.") && send(isFrozen ? "unfreeze" : "freeze"));
+$("#kick").addEventListener("click", () => confirm("El dueño tendrá que crear otra contraseña con un código de su correo. ¿Seguir?") && send("kick"));
+$("#pp-kill").addEventListener("click", () => confirm("Nadie nuevo podrá pagar ni entrar hasta que el dueño conecte PayPal otra vez. ¿Seguir?") && send("paypalOff"));
+$("#helpform").addEventListener("submit", async e => {
+  e.preventDefault();
+  const r = await call({ action: "help", token, text: $("#help-text").value });
+  if (r.ok) { $("#help-text").value = ""; say("Enviado. Te contestarán pronto. · Sent. You will get an answer soon."); }
+});
+$("#out-open").addEventListener("click", () => { say(""); show("helpout"); });
+$("#out-close").addEventListener("click", () => { say(""); show("login"); });
+$("#helpout").addEventListener("submit", async e => {
+  e.preventDefault();
+  const r = await call({ action: "helpOut", email: $("#out-email").value, text: $("#out-text").value });
+  if (r.ok) { $("#out-text").value = ""; show("login"); say("Enviado. · Sent."); }
+});
 if (token) send("list");
 else if (location.hash === "#start") show("forgot");
 setInterval(() => { if (token && !document.hidden && !$("#panel").hidden && !$("#panel").contains(document.activeElement)) send("refresh"); }, 60000);

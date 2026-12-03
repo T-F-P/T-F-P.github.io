@@ -200,3 +200,5 @@ button.framecard{cursor:pointer}
 .pgroup{margin:34px 0 4px;font-size:1.25rem;color:var(--soft);border-bottom:1px solid var(--purple);padding-bottom:8px}
 .panelnav{justify-content:center;gap:8px}
 #panel section,.pgroup{scroll-margin-top:16px}
+#helpform textarea,#helpout textarea{width:100%;background:rgba(0,0,0,.4);color:#fff;border:1px solid var(--purple);border-radius:10px;padding:10px;font:inherit;resize:vertical}
+#help-box[hidden],#helpout[hidden]{display:none}
