@@ -5,8 +5,13 @@ const GUIDE = {
       "Hace falta una cuenta PayPal Business. Solo se hace una vez.",
       "Abre «Cómo conseguir las dos claves», sigue los 4 pasos y pega las claves.",
       "Debe salir «✔ Conectado». Hasta entonces nadie puede entrar a la web."]],
+    ["💳 Cobrar con tarjeta en tu banco", "#card-box", "Ir a tarjeta", [
+      "Crea tu cuenta en Stripe y pon allí tu cuenta bancaria.",
+      "Lee sus normas. No aceptan venta de contenido para adultos y pueden cerrar la cuenta.",
+      "Crea una clave restringida con permiso para Checkout Sessions y pégala en el panel.",
+      "Debe salir «✔ Conectado». La tarjeta sale sola en la tienda."]],
     ["🏦 Poner cómo te pagan", "#pay-box", "Ir a cobros", [
-      "PayPal de arriba solo cobra la entrada de $1. Aquí pones cómo te pagan los VIP y los cuadros.",
+      "PayPal y tarjeta cobran solos. Aquí pones otras formas, como una transferencia al banco, que apruebas tú a mano.",
       "Escribe tu enlace o cuenta de pago. Es lo que verá quien compre.",
       "Guarda. Cuando alguien pague, aparecerá en «Compras por aprobar»."]],
     ["💲 Poner precios y elegir qué vender", "#prices-box", "Ir a precios", [
@@ -15,7 +20,7 @@ const GUIDE = {
       "Pulsa «Guardar y publicar». En unos minutos la tienda muestra los precios nuevos.",
       "Lo que dejes sin precio sale como «Precio muy pronto» y el cliente te pregunta por el chat."]],
     ["✔ Aprobar una compra", "#pending-box", "Ir a compras", [
-      "Primero mira en tu cuenta si llegó el dinero.",
+      "Las ventas con PayPal y tarjeta en la tienda se aprueban solas: mira «Ventas». Esto es para otros pagos. Primero mira en tu cuenta si llegó el dinero.",
       "Si llegó, pulsa ✔. El VIP se da solo; un cuadro queda reservado para quien lo pagó y te falta ponerle la imagen. Si no llegó, pulsa ✖."]],
     ["💬 Contestar mensajes", "#chats", "Ir al chat", [
       "Aquí escriben los clientes, por ejemplo para pedir un cuadro.",
@@ -47,8 +52,13 @@ const GUIDE = {
       "You need a PayPal Business account. You only do this once.",
       "Open “How to get the two keys”, follow the 4 steps and paste the keys.",
       "It must say “✔ Connected”. Until then nobody can enter the website."]],
+    ["💳 Get card payments in your bank", "#card-box", "Go to card", [
+      "Create your Stripe account and add your bank account there.",
+      "Read their rules. They do not accept selling adult content and can close the account.",
+      "Create a restricted key with permission for Checkout Sessions and paste it in the panel.",
+      "It must say “✔ Connected”. Card shows in the shop by itself."]],
     ["🏦 Set how people pay you", "#pay-box", "Go to payments", [
-      "The PayPal box above only charges the $1 entry. Here you set how people pay you for VIP and frames.",
+      "PayPal and card work by themselves. Here you set other ways, such as a bank transfer, that you approve by hand.",
       "Write your payment link or account. It is what buyers will see.",
       "Save. When someone pays, it shows in “Waiting for approval”."]],
     ["💲 Set prices and choose what to sell", "#prices-box", "Go to prices", [
@@ -57,7 +67,7 @@ const GUIDE = {
       "Press “Save and publish”. In a few minutes the shop shows the new prices.",
       "Anything without a price shows “Price coming soon” and the customer asks you in the chat."]],
     ["✔ Approve a purchase", "#pending-box", "Go to purchases", [
-      "First check in your account that the money arrived.",
+      "PayPal and card sales in the shop are approved by themselves: see “Sales”. This is for other payments. First check that the money arrived.",
       "If it did, press ✔. VIP is given by itself; a frame is kept for its buyer and you only add the picture. If not, press ✖."]],
     ["💬 Answer messages", "#chats", "Go to chat", [
       "Customers write here, for example to ask for a frame.",

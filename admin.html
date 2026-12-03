@@ -50,7 +50,7 @@
   </form>
 
   <div id="panel" hidden>
-    <nav class="paylangs panelnav"><a href="#guide-box">📖 Guía · Guide</a><a href="#paypal-box">💳 PayPal</a><a href="#pay-box">🏦 Cobros · Payments</a><a href="#prices-box">💲 Precios · Prices</a><a href="#pending-box">✔ Compras · Purchases</a><a href="#chats">💬 Chat</a><a href="#frames-admin">🖼 Cuadros · Frames</a><a href="#grant-box">👑 Dar VIP · Give VIP</a><a href="#active-box">⭐ VIP activos · Active VIPs</a><a href="#members-box">👥 Entradas · Entries</a><a href="#help-box">🆘 Ayuda · Help</a></nav>
+    <nav class="paylangs panelnav"><a href="#guide-box">📖 Guía · Guide</a><a href="#paypal-box">💳 PayPal</a><a href="#card-box">💳 Tarjeta · Card</a><a href="#pay-box">🏦 Cobros · Payments</a><a href="#prices-box">💲 Precios · Prices</a><a href="#sales-box">🤖 Ventas · Sales</a><a href="#pending-box">✔ Compras · Purchases</a><a href="#chats">💬 Privado · Private</a><a href="#forum-box">🌐 Público · Public</a><a href="#frames-admin">🖼 Cuadros · Frames</a><a href="#grant-box">👑 Dar VIP · Give VIP</a><a href="#active-box">⭐ VIP activos · Active VIPs</a><a href="#members-box">👥 Entradas · Entries</a><a href="#help-box">🆘 Ayuda · Help</a></nav>
     <section id="admin-only" class="box stack" hidden>
       <h3>🛡 Creador: ayuda y emergencias</h3>
       <p id="lock-state" class="ppstate"></p>
@@ -69,6 +69,7 @@
       <p class="hint">Correo actual: <b id="owner-now"></b></p>
       <button id="kick" class="btn ghost" type="button">Quitar su contraseña y cerrar sus sesiones</button>
       <button id="pp-kill" class="btn ghost" type="button">Desconectar PayPal</button>
+      <button id="st-kill" class="btn ghost" type="button">Desconectar tarjeta</button>
       <button id="invite" class="btn ghost" type="button">Enviarle la invitación</button>
       <label for="new-owner">Correo nuevo del dueño</label>
       <input id="new-owner" type="email" placeholder="correo@ejemplo.com">
@@ -103,6 +104,27 @@
         <button id="pp-off" class="btn ghost" type="button" hidden>Desconectar · Disconnect</button>
       </form>
     </section>
+    <section class="box" id="card-box">
+      <h3>💳 Tarjeta → tu banco · Card → your bank</h3>
+      <p id="st-state" class="ppstate"></p>
+      <p id="st-owner" class="hint" hidden>Solo el dueño puede conectarlo. · Only the owner can connect it.</p>
+      <form id="st-form" class="stack" autocomplete="off">
+        <details>
+          <summary>Cómo hacerlo, paso a paso · Step by step</summary>
+          <ol class="steps">
+            <li>Crea tu cuenta en <a href="https://dashboard.stripe.com/register" target="_blank" rel="noopener">stripe.com</a> y pon allí tu cuenta bancaria. Aquí no la escribas. · Create your account and add your bank account there. Never write it here.</li>
+            <li>Lee sus normas antes: <a href="https://stripe.com/legal/restricted-businesses" target="_blank" rel="noopener">negocios no permitidos</a>. No aceptan venta de contenido para adultos. Describe con verdad lo que vendes. · Read their rules first. They do not accept selling adult content. Describe truthfully what you sell.</li>
+            <li>Entra en <a href="https://dashboard.stripe.com/apikeys" target="_blank" rel="noopener">Claves API</a>, crea una clave restringida y en «Checkout Sessions» elige «Write». · Open API keys, create a restricted key and set “Checkout Sessions” to “Write”.</li>
+            <li>Copia la clave (empieza por rk_live_) y pégala aquí. · Copy the key (starts with rk_live_) and paste it here.</li>
+          </ol>
+        </details>
+        <label for="st-key">Clave de Stripe · Stripe key</label>
+        <input id="st-key" type="password" maxlength="220" autocomplete="new-password" required>
+        <button class="btn hot">Conectar tarjeta · Connect card</button>
+        <button id="st-off" class="btn ghost" type="button" hidden>Desconectar · Disconnect</button>
+      </form>
+      <p class="hint">El comprador escribe su tarjeta en la página de Stripe. Ni la web ni el dueño la ven. Stripe manda el dinero a tu banco. · Buyers type their card on Stripe's page. Neither the website nor the owner sees it. Stripe sends the money to your bank.</p>
+    </section>
     <section class="box" id="pay-box">
       <h3>How you get paid · Cómo te pagan</h3>
       <p class="hint">Links or accounts the buyers see to pay for VIP. · Enlaces o cuentas que ven los compradores para pagar el VIP.</p>
@@ -110,12 +132,18 @@
     </section>
     <section class="box" id="prices-box"></section>
     <h2 class="pgroup">2 · Cada día · Every day</h2>
+    <section class="box" id="sales-box">
+      <h3>🤖 Ventas · Sales</h3>
+      <p class="hint">PayPal y tarjeta se comprueban solos y dan el VIP. ⚠ = hay que mirar esa venta. · PayPal and card are checked by themselves and give the VIP. ⚠ = look at that sale.</p>
+      <ul id="sales"></ul>
+    </section>
     <section class="box" id="pending-box">
       <h3>Waiting for approval · Compras por aprobar</h3>
       <p class="hint">Check that you received the payment, then press ✔. · Mira que llegó el dinero y pulsa ✔.</p>
       <ul id="pending"></ul>
     </section>
     <section id="chats" class="box"></section>
+    <section class="box" id="forum-box"><h3>🌐 Chat público · Public chat</h3><div id="forum"></div></section>
     <section id="frames-admin" class="box"></section>
     <h2 class="pgroup">3 · VIP y personas · VIP and people</h2>
     <section class="box" id="grant-box">
@@ -151,6 +179,7 @@
 <script src="config.js"></script>
 <script src="pay-editor.js"></script>
 <script src="chat.js"></script>
+<script src="shop.js"></script>
 <script src="frames.js"></script>
 <script src="prices.js"></script>
 <script src="guide.js"></script>

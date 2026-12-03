@@ -202,3 +202,10 @@ button.framecard{cursor:pointer}
 #panel section,.pgroup{scroll-margin-top:16px}
 #helpform textarea,#helpout textarea{width:100%;background:rgba(0,0,0,.4);color:#fff;border:1px solid var(--purple);border-radius:10px;padding:10px;font:inherit;resize:vertical}
 #help-box[hidden],#helpout[hidden]{display:none}
+.namerule{border:1px solid var(--gold);border-radius:12px;padding:10px 12px;text-align:left}
+.ordername{font-size:1.15rem}.ordername b{color:var(--gold);overflow-wrap:anywhere}
+.paidok{color:#8dffb9;font-weight:700;font-size:1.1rem}
+.bubble.bot{align-self:flex-start;border-color:var(--blue)}.bubble.mine{align-self:flex-end;border-color:var(--pink)}
+.forumtools{display:flex;gap:12px;flex-wrap:wrap}.forumtools .link{font-size:.8rem;padding:0}
+#buy details{text-align:left}#buy details[hidden],#gate-card[hidden]{display:none}
+#forum form[hidden],.chatbox input[hidden],#forum input[hidden]{display:none}

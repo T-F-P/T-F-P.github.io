@@ -6,11 +6,12 @@ const ERRORS = {
   auth: "Wrong email or password.", code: "Wrong or expired code.", locked: "Too many wrong tries. Wait 15 minutes.",
   wait: "Wait a minute before asking for another code.", limit: "Too many requests today. Try tomorrow. · Demasiadas hoy. Prueba mañana.",
   weak: "The password needs at least 10 characters.", session: "Your session ended. Sign in again.",
-  forbidden: "You do not have access.", paypalkeys: "PayPal did not accept those keys. Check them and the mode. · PayPal no acepta esas claves. Revísalas y el modo.", haspremium: "That person already has VIP Premium. · Esa persona ya tiene VIP Premium.", soldout: "That frame is already taken. · Ese cuadro ya está ocupado.", not_found: "That request no longer exists.", invalid: "Check the data."
+  forbidden: "You do not have access.", stripekey: "Stripe did not accept that key. · Stripe no acepta esa clave.", paypalkeys: "PayPal did not accept those keys. Check them and the mode. · PayPal no acepta esas claves. Revísalas y el modo.", haspremium: "That person already has VIP Premium. · Esa persona ya tiene VIP Premium.", soldout: "That frame is already taken. · Ese cuadro ya está ocupado.", not_found: "That request no longer exists.", invalid: "Check the data."
 };
 const chats = chatOwner($("#chats"), () => token);
 const frameBox = framesOwner($("#frames-admin"), () => token);
 const priceBox = ownerPrices($("#prices-box"), () => token, () => frameBox.load());
+const forumBox = forumView($("#forum"), () => token, true);
 ownerGuide($("#guide-box"));
 const say = t => { $("#msg").textContent = t || ""; };
 const show = id => ["login", "step2", "forgot", "helpout", "panel"].forEach(x => { $("#" + x).hidden = x !== id; });
@@ -37,7 +38,7 @@ async function send(action, extra = {}) {
   }
   say(r.publishError || r.notice);
   show("panel");
-  if (action === "list" || action === "refresh") { chats.load(); frameBox.load(); priceBox.load(r.pending.length); }
+  if (action === "list" || action === "refresh") { chats.load(); forumBox.load(); frameBox.load(); priceBox.load(r.pending.length); }
   render(r, action);
   return true;
 }
@@ -66,12 +67,19 @@ function render(r, action) {
     : pp.env === "sandbox" ? `⚠ Modo prueba (${pp.id}): no cobra dinero real. · Test mode: no real money.` : `✔ Conectado (${pp.id}): los pagos llegan a tu PayPal. · Connected: payments go to your PayPal.`;
   $("#pp-state").className = "ppstate " + (!pp.connected ? "bad" : pp.env === "sandbox" ? "warn" : "good");
   $("#pp-form").hidden = !isOwner; $("#pp-owner").hidden = isOwner; $("#pp-off").hidden = !pp.connected;
+  const st = r.stripe;
+  $("#st-state").textContent = !st.connected ? "✖ Sin conectar. · Not connected." : st.test ? `⚠ Modo prueba (${st.id}): no cobra dinero real. · Test mode.` : `✔ Conectado (${st.id}): el dinero va a tu banco. · Connected: money goes to your bank.`;
+  $("#st-state").className = "ppstate " + (!st.connected || st.test ? "warn" : "good");
+  $("#st-form").hidden = !isOwner; $("#st-owner").hidden = isOwner; $("#st-off").hidden = !st.connected;
+  const notes = { refund: " ⚠ cuadro ya vendido: devuelve el dinero · already sold: refund", publish: " ⚠ pulsa «Publicar otra vez» · press “Publish list again”" };
+  $("#sales").replaceChildren(...r.sales.slice(0, 30).map(x => row(`${moment(x.t)} — ${x.what} → ${x.name} — ${x.price} — ${x.via}${notes[x.note] || ""}`, [])));
+  if (!r.sales.length) $("#sales").append(row("Todavía no hay ventas. · No sales yet.", []));
   $("#members").replaceChildren(...r.members.map(m => row(`${m.email} — ${day(m.date)} — PayPal ${m.id}`, [
     ["Remove", "no", "Remove access", () => confirm(`Remove access from ${m.email}? (This does not refund.)`) && send("memberRemove", { email: m.email })]
   ])));
   if (!r.members.length) $("#members").append(row("Nobody yet. · Nadie todavía.", []));
   prices = r.prices || prices;
-  $("#pending").replaceChildren(...r.pending.map(p => row(`${p.name} — ${planName(p)} — ${p.email} — ${day(p.date)}`, [
+  $("#pending").replaceChildren(...r.pending.map(p => row(`${p.proof ? "📎 " : ""}${p.name} — ${planName(p)} — ${p.email} — ${day(p.date)}`, [
     ["✔", "yes", "Approve", () => confirm(`Did you receive the payment from ${p.name}?`) && send("approve", { id: p.id })],
     ["✖", "no", "Reject", () => confirm(`Reject ${p.name}?`) && send("reject", { id: p.id })]
   ])));
@@ -95,6 +103,7 @@ function renderCreator(r) {
   $("#lock-state").className = "ppstate " + (isFrozen ? "bad" : "good");
   $("#lock").textContent = isFrozen ? "Desbloquear" : "🔒 Bloquear todo";
   $("#pp-kill").disabled = !r.paypal.connected;
+  $("#st-kill").disabled = !r.stripe.connected;
   $("#helplist").replaceChildren(...r.help.map(h => row(`${moment(h.t)} — ${h.from} (${h.inside ? "desde el panel" : "desde fuera, sin comprobar"}): ${h.text}`, [["✔", "yes", "Resuelto", () => send("helpDone", { id: h.id })]])));
   if (!r.help.length) $("#helplist").append(row("Nadie ha pedido ayuda.", []));
   $("#loglist").replaceChildren(...r.log.map(x => row(`${moment(x.t)} — ${x.who === "admin" ? "Tú" : "Dueño"}: ${x.what}`, x.undo ? [["Deshacer", "no", "Deshacer este cambio", () => confirm(`¿Dejarlo como estaba antes?\n${x.what}`) && send("undo", { id: x.id })]] : [])));
@@ -110,6 +119,7 @@ function logout() {
   token = "";
   sessionStorage.removeItem("ownerToken");
   chats.clear();
+  forumBox.clear();
   frameBox.clear();
   priceBox.clear();
   show("login");
@@ -157,6 +167,13 @@ $("#pp-form").addEventListener("submit", async e => {
   if (ok) { $("#pp-id").value = ""; say("PayPal connected. · PayPal conectado."); }
 });
 $("#pp-off").addEventListener("click", () => confirm("Disconnect PayPal? Nobody new can enter. · ¿Desconectar? Nadie nuevo podrá entrar.") && send("paypalOff"));
+$("#st-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const ok = await send("stripeSet", { key: $("#st-key").value });
+  $("#st-key").value = "";
+  if (ok) say("Tarjeta conectada. · Card connected.");
+});
+for (const b of ["#st-off", "#st-kill"]) $(b).addEventListener("click", () => confirm("¿Quitar el pago con tarjeta? · Remove card payments?") && send("stripeOff"));
 $("#publish").addEventListener("click", () => send("publish"));
 $("#set-owner").addEventListener("click", () => confirm(`Poner ${$("#new-owner").value} como dueño y enviarle la invitación? El correo anterior pierde el acceso.`) && send("setOwner", { owner: $("#new-owner").value }));
 $("#invite").addEventListener("click", () => confirm("¿Enviar la invitación al dueño?") && send("invite"));

@@ -49,7 +49,7 @@
         <li data-i="gate_2">Everything for sale: VIP, VIP Premium and the 74 picture frames</li>
         <li data-i="gate_3">Prices, payment and private chat with the owner</li>
       </ul>
-      <p class="entry" data-i="gate_fee">Entry: $1 USD, one single payment with PayPal.</p>
+      <p class="entry" data-i="gate_fee">Entry: $1 USD, one single payment with PayPal / 💳.</p>
       <label class="adult"><input id="adult" type="checkbox"> <span data-i="gate_adult">I am 18 or older and I want to see 18+ content.</span></label>
       <div id="gate-in" class="stack">
         <div id="g-google" hidden></div>
@@ -67,7 +67,7 @@
         </form>
       </div>
       <button id="gate-go" class="btn hot" type="button" data-i="gate_go" hidden>Enter</button>
-      <div id="gate-pay" hidden><p data-i="gate_paynow">Last step: pay $1 with PayPal. The door opens by itself.</p><div id="paypal"></div></div>
+      <div id="gate-pay" hidden><p data-i="gate_paynow">Last step: pay $1 with PayPal / 💳. The door opens by itself.</p><div id="paypal"></div><button id="gate-card" class="btn gold" type="button" hidden></button></div>
       <p id="gate-msg" role="status"></p>
       <p class="note" data-i="gate_priv">We keep your email only to sign you in and manage your purchases. Ask the owner to delete it whenever you like.</p>
     </div>
@@ -107,8 +107,12 @@
   </form>
   <p id="who" class="hint" hidden><span id="who-mail"></span> · <button id="signout" class="link" type="button" data-i="acc_out">Sign out</button></p>
   <form id="regform" hidden>
+    <p id="name-rule" class="namerule"></p>
     <label for="vrname" data-i="reg_name">Your exact VRChat name</label>
     <input id="vrname" maxlength="64" minlength="2" required autocomplete="off">
+    <label for="vrname2" id="name2-label"></label>
+    <input id="vrname2" maxlength="64" minlength="2" required autocomplete="off">
+    <label class="adult"><input type="checkbox" required> <span id="sure-text"></span></label>
     <button class="btn hot" data-i="reg_send">Register</button>
   </form>
   <p id="reg-msg" role="status"></p>
@@ -122,6 +126,7 @@
 <script src="lang.js"></script>
 <script src="app.js"></script>
 <script src="chat.js"></script>
+<script src="shop.js"></script>
 <script src="frames.js"></script>
 <script src="gate.js"></script>
 <script src="music.js"></script>

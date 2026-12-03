@@ -39,13 +39,15 @@ function step(name) {
   $("#regform").hidden = name !== "reg";
   $("#who").hidden = !account || name === "mail" || name === "code";
   if (account) $("#who-mail").textContent = account.email;
+  const st = shopLang();
+  $("#name-rule").textContent = st.rule; $("#name2-label").textContent = st.name2; $("#sure-text").textContent = st.sure;
 }
 function signOut() {
   if (account) api({ action: "logout", token: account.token }).catch(() => {});
   account = null;
   localStorage.removeItem("account");
 }
-const failText = error => ["soldout", "noprice"].includes(error) ? framesLang()[error === "soldout" ? "taken" : "soon"] : text({ code: "acc_badcode", wait: "acc_wait", limit: "acc_limit", taken: "acc_taken" }[error] || "reg_err");
+const failText = error => ["names", "haspremium"].includes(error) ? shopLang()[error === "names" ? "names" : "has"] : ["soldout", "noprice"].includes(error) ? framesLang()[error === "soldout" ? "taken" : "soon"] : text({ code: "acc_badcode", wait: "acc_wait", limit: "acc_limit", taken: "acc_taken" }[error] || "reg_err");
 
 async function submit(form, data, done) {
   const button = form.querySelector("button");
@@ -94,10 +96,10 @@ $("#mail-back").addEventListener("click", () => { $("#reg-msg").textContent = ""
 $("#signout").addEventListener("click", () => { signOut(); $("#pay").textContent = ""; $("#reg-msg").textContent = ""; step("mail"); });
 $("#regform").addEventListener("submit", e => {
   e.preventDefault();
-  submit(e.target, { action: "register", token: account && account.token, name: $("#vrname").value, plan, n: frameN }, r => {
+  if ($("#vrname").value.trim() !== $("#vrname2").value.trim()) { $("#reg-msg").textContent = shopLang().names; return; }
+  submit(e.target, { action: "register", token: account && account.token, name: $("#vrname").value, name2: $("#vrname2").value, plan, n: frameN }, r => {
     step("done");
-    $("#reg-msg").textContent = text(r.pay.length ? "reg_ok" : "no_links");
-    payList($("#pay"), r.pay);
+    payOrder($("#pay"), r, () => { $("#pay").textContent = ""; step("reg"); });
   });
 });
 

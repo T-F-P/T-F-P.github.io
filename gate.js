@@ -47,12 +47,15 @@
     $("#gate-go").hidden = true;
     if (payReady) return;
     payReady = true;
-    const id = (await api({ action: "config" }).catch(() => ({}))).paypal;
-    if (!id) { payReady = false; msg(text("pay_off")); return; }
-    const s = document.createElement("script");
-    s.src = "https://www.paypal.com/sdk/js?" + new URLSearchParams({ "client-id": id, currency: "USD", intent: "capture" });
-    s.onerror = () => { payReady = false; msg(text("pay_err")); };
-    s.onload = () => paypal.Buttons({
+    const c = await api({ action: "config" }).catch(() => ({}));
+    if (!c.paypal && !c.card) { payReady = false; msg(text("pay_off")); return; }
+    if (c.card) {
+      const b = $("#gate-card");
+      b.textContent = shopLang().card + " — $1"; b.hidden = false;
+      b.onclick = () => cardPay({ what: "entry" }, msg);
+    }
+    if (!c.paypal) return;
+    paypalSdk(c.paypal, "USD").catch(() => { payReady = false; msg(text("pay_err")); }).then(sdk => sdk && sdk.Buttons({
       createOrder: async () => {
         const r = await api({ action: "paypalOrder", token: account.token });
         if (r.paid) { enter(false); throw new Error("paid"); }
@@ -66,8 +69,7 @@
         else msg(text(r.error === "paypending" ? "pay_wait" : "pay_err"));
       },
       onError: () => { if (!entered) msg(text("pay_err")); }
-    }).render("#paypal");
-    document.head.append(s);
+    }).render("#paypal"));
   }
   function signed(r) {
     if (!r.ok) { msg(failText(r.error)); return; }
@@ -121,5 +123,5 @@
     }
   }
   forms();
-  if (account) enter(false);
+  if (account) cardReturn().finally(() => enter(false));
 })();

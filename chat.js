@@ -68,7 +68,9 @@ function chatBuyer() {
   function frame(...kids) {
     const t = lang();
     const note = chatEl("p", { className: "paynote", role: "status" });
-    dialog.replaceChildren(chatEl("h3", { textContent: t.title }), chatEl("p", { className: "hint", textContent: t.privacy }), ...kids, note,
+    const tab = (label, on, fn) => chatEl("button", { type: "button", className: on ? "on" : "", textContent: label, onclick: fn });
+    const tabs = chatEl("div", { className: "paylangs" }, tab(shopLang().priv, true, () => conversation()), tab(shopLang().pub, false, () => publicChat()));
+    dialog.replaceChildren(tabs, chatEl("h3", { textContent: t.title }), chatEl("p", { className: "hint", textContent: t.privacy }), ...kids, note,
       chatEl("button", { type: "button", className: "link", textContent: t.close, onclick: () => dialog.close() }));
     return note;
   }
@@ -92,7 +94,22 @@ function chatBuyer() {
     };
   }
 
+  // Chat público: mismo botón, otra pestaña
+  function publicChat() {
+    const account = read();
+    if (!account) return signIn("mail");
+    clearInterval(timer);
+    const t = lang(), box = chatEl("div");
+    const tab = (label, on, fn) => chatEl("button", { type: "button", className: on ? "on" : "", textContent: label, onclick: fn });
+    dialog.replaceChildren(chatEl("div", { className: "paylangs" }, tab(shopLang().priv, false, () => conversation()), tab(shopLang().pub, true, () => publicChat())), box,
+      chatEl("button", { type: "button", className: "link", textContent: t.close, onclick: () => dialog.close() }));
+    const f = forumView(box, () => account.token, false);
+    f.load();
+    timer = setInterval(() => { if (dialog.open && !document.hidden) f.load(); }, 20000);
+  }
+
   async function conversation() {
+    clearInterval(timer);
     const account = read();
     if (!account) return signIn("mail");
     const t = lang();
@@ -114,7 +131,7 @@ function chatBuyer() {
       if (r.name && !name.value) name.value = r.name;
       if (r.messages.length !== count) {
         count = r.messages.length;
-        if (count) chatBubbles(list, r.messages, { user: t.you, owner: t.owner }, fetchImage);
+        if (count) chatBubbles(list, r.messages, { user: t.you, owner: t.owner, bot: shopLang().bot }, fetchImage);
         else list.replaceChildren(chatEl("p", { className: "hint", textContent: t.empty }));
       }
       return true;
@@ -149,7 +166,7 @@ function chatOwner(box, getToken) {
   const note = chatEl("p", { className: "paynote", role: "status" });
   const refresh = chatEl("button", { type: "button", className: "btn ghost", textContent: "Check for new messages", onclick: () => load() });
   box.append(chatEl("h3", { textContent: "Private messages (payment screenshots)" }),
-    chatEl("p", { className: "hint", textContent: "1. Click a name. 2. Look at the screenshot AND check in your payment app that the money really arrived (a screenshot can be faked). 3. Approve them above, under “Waiting for approval”. Chats with no activity are deleted after 90 days." }),
+    chatEl("p", { className: "hint", textContent: "1. Click a name. 2. Look at the screenshot AND check in your payment app that the money really arrived (a screenshot can be faked). 3. Approve them above, under “Waiting for approval”. PayPal and card payments made in the shop are approved by themselves; the 🤖 also checks PayPal transaction IDs. Chats with no activity are deleted after 90 days." }),
     refresh, people, view, note);
   const call = async data => {
     try {
@@ -172,7 +189,7 @@ function chatOwner(box, getToken) {
       if (confirm(`Delete the chat with ${r.name} and its screenshots?`) && (await call({ action: "chatDelete", id })).ok) { view.replaceChildren(); load(); }
     } });
     view.replaceChildren(chatEl("h4", { textContent: `${r.name} — ${r.email}` }), list, form, remove);
-    chatBubbles(list, r.messages, { user: r.name, owner: "You" }, img => call({ action: "chatImage", id, img }));
+    chatBubbles(list, r.messages, { user: r.name, owner: "You", bot: "🤖" }, img => call({ action: "chatImage", id, img }));
   }
 
   async function load() {
