@@ -5,10 +5,11 @@ const ERRORS = {
   auth: "Wrong email or password.", code: "Wrong or expired code.", locked: "Too many wrong tries. Wait 15 minutes.",
   wait: "Wait a minute before asking for another code.", limit: "Too many codes today. Try tomorrow.",
   weak: "The password needs at least 10 characters.", session: "Your session ended. Sign in again.",
-  forbidden: "You do not have access.", paypalkeys: "PayPal did not accept those keys. Check them and the mode. · PayPal no acepta esas claves. Revísalas y el modo.", haspremium: "That person already has VIP Premium. · Esa persona ya tiene VIP Premium.", not_found: "That request no longer exists.", invalid: "Check the data."
+  forbidden: "You do not have access.", paypalkeys: "PayPal did not accept those keys. Check them and the mode. · PayPal no acepta esas claves. Revísalas y el modo.", haspremium: "That person already has VIP Premium. · Esa persona ya tiene VIP Premium.", soldout: "That frame is already taken. · Ese cuadro ya está ocupado.", not_found: "That request no longer exists.", invalid: "Check the data."
 };
 const chats = chatOwner($("#chats"), () => token);
 const frameBox = framesOwner($("#frames-admin"), () => token);
+const priceBox = ownerPrices($("#prices-box"), () => token, () => frameBox.load());
 ownerGuide($("#guide-box"));
 const say = t => { $("#msg").textContent = t || ""; };
 const show = id => ["login", "step2", "forgot", "panel"].forEach(x => { $("#" + x).hidden = x !== id; });
@@ -35,7 +36,7 @@ async function send(action, extra = {}) {
   }
   say(r.publishError || r.notice);
   show("panel");
-  if (action === "list" || action === "refresh") { chats.load(); frameBox.load(); }
+  if (action === "list" || action === "refresh") { chats.load(); frameBox.load(); priceBox.load(r.pending.length); }
   render(r, action);
   return true;
 }
@@ -54,7 +55,7 @@ function row(text, buttons) {
 }
 
 let prices = { vip: "", premium: "" };
-const planName = p => (p === "premium" ? "VIP Premium " + prices.premium : "VIP " + prices.vip).trim();
+const planName = p => p.plan === "frame" ? `Frame · Cuadro #${p.n} — ${p.price}` : `${p.plan === "premium" ? "VIP Premium" : "VIP"} ${p.price || prices[p.plan]}`.trim();
 const day = s => new Date(s * 1000).toLocaleDateString();
 const moment = s => new Date(s * 1000).toLocaleString([], { dateStyle: "short", timeStyle: "short" });
 
@@ -69,8 +70,7 @@ function render(r, action) {
   ])));
   if (!r.members.length) $("#members").append(row("Nobody yet. · Nadie todavía.", []));
   prices = r.prices || prices;
-  if (action === "list" || action === "setprices") { $("#price-vip").value = prices.vip; $("#price-premium").value = prices.premium; }
-  $("#pending").replaceChildren(...r.pending.map(p => row(`${p.name} — ${planName(p.plan)} — ${p.email} — ${day(p.date)}`, [
+  $("#pending").replaceChildren(...r.pending.map(p => row(`${p.name} — ${planName(p)} — ${p.email} — ${day(p.date)}`, [
     ["✔", "yes", "Approve", () => confirm(`Did you receive the payment from ${p.name}?`) && send("approve", { id: p.id })],
     ["✖", "no", "Reject", () => confirm(`Reject ${p.name}?`) && send("reject", { id: p.id })]
   ])));
@@ -94,6 +94,7 @@ function logout() {
   sessionStorage.removeItem("ownerToken");
   chats.clear();
   frameBox.clear();
+  priceBox.clear();
   show("login");
 }
 
@@ -131,10 +132,6 @@ $("#grantform").addEventListener("submit", async e => {
     $("#g-name").value = "";
     if (!$("#msg").textContent) say(`Done: ${name}. · Hecho: ${name}.`);
   }
-});
-$("#planform").addEventListener("submit", async e => {
-  e.preventDefault();
-  if (await send("setprices", { vip: $("#price-vip").value, premium: $("#price-premium").value }) && !$("#msg").textContent) say("Prices saved. The website shows them within a few minutes.");
 });
 $("#pp-form").addEventListener("submit", async e => {
   e.preventDefault();

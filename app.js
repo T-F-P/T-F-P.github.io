@@ -26,9 +26,11 @@ document.addEventListener("click", () => openMenu(false));
 $$("#langs button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
 
 const text = k => (lang === "en" ? EN : T[lang])[k] ?? EN[k];
-let plan = "vip";
+let plan = "vip", frameN = 0;
 let account = null;
 try { account = JSON.parse(localStorage.getItem("account")); } catch {}
+// El dueño que viene de su panel ve la tienda con su misma sesión (solo en esta pestaña)
+if (sessionStorage.getItem("ownerToken")) account = { token: sessionStorage.getItem("ownerToken"), email: "Owner" };
 
 // Pasos de la compra: correo -> código -> nombre de VRChat -> métodos de pago
 function step(name) {
@@ -43,7 +45,7 @@ function signOut() {
   account = null;
   localStorage.removeItem("account");
 }
-const failText = error => text({ code: "acc_badcode", wait: "acc_wait", limit: "acc_limit", taken: "acc_taken" }[error] || "reg_err");
+const failText = error => ["soldout", "noprice"].includes(error) ? framesLang()[error === "soldout" ? "taken" : "soon"] : text({ code: "acc_badcode", wait: "acc_wait", limit: "acc_limit", taken: "acc_taken" }[error] || "reg_err");
 
 async function submit(form, data, done) {
   const button = form.querySelector("button");
@@ -61,14 +63,20 @@ async function submit(form, data, done) {
 }
 
 const bindBuy = () => $$(".buy").forEach(b => b.addEventListener("click", () => {
-  plan = b.dataset.key;
-  const cost = $(`[data-price="${plan}"]`).textContent;
-  $("#buy-plan").textContent = b.dataset.plan + (cost === "—" ? "" : " — " + cost);
+  const cost = planPrice[b.dataset.key];
+  if (!cost) { askOwner(`${framesLang().askdraft} ${b.dataset.plan}`); return; }   // sin precio: se pregunta por el chat
+  openBuy(b.dataset.key, 0, `${b.dataset.plan} — ${cost}`);
+}));
+const planPrice = { vip: "", premium: "" };
+const askOwner = draft => { window.chatDraft = draft; document.querySelector("#chat-open")?.click(); };
+function openBuy(key, n, title) {
+  plan = key; frameN = n;
+  $("#buy-plan").textContent = title;
   $("#reg-msg").textContent = "";
   $("#pay").textContent = "";
   step(account ? "reg" : "mail");
   $("#buy").showModal();
-}));
+}
 $("#mailform").addEventListener("submit", e => {
   e.preventDefault();
   submit(e.target, { action: "userCode", email: $("#mail").value }, () => step("code"));
@@ -86,7 +94,7 @@ $("#mail-back").addEventListener("click", () => { $("#reg-msg").textContent = ""
 $("#signout").addEventListener("click", () => { signOut(); $("#pay").textContent = ""; $("#reg-msg").textContent = ""; step("mail"); });
 $("#regform").addEventListener("submit", e => {
   e.preventDefault();
-  submit(e.target, { action: "register", token: account && account.token, name: $("#vrname").value, plan }, r => {
+  submit(e.target, { action: "register", token: account && account.token, name: $("#vrname").value, plan, n: frameN }, r => {
     step("done");
     $("#reg-msg").textContent = text(r.pay.length ? "reg_ok" : "no_links");
     payList($("#pay"), r.pay);
@@ -143,7 +151,7 @@ const loadPrices = async () => {
     if (!text.startsWith("TFPFRAMES1")) return;
     for (const line of text.split("\n")) {
       const [key, value] = line.trim().split("\t");
-      if ((key === "vip" || key === "premium") && value) $(`[data-price="${key}"]`).textContent = value;
+      if (key === "vip" || key === "premium") { planPrice[key] = value || ""; if (value) { const e = $(`[data-price="${key}"]`); e.textContent = value; e.classList.remove("pricesoon"); } }
     }
   } catch {}
 };

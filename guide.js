@@ -19,10 +19,12 @@ const GUIDE = {
       "Un VIP Premium puede regalar VIP (24 horas) a una persona a la vez desde su pestaña del juego. No puede regalar dos veces a la misma."]],
     ["✔ Aprobar una compra", "#pending-box", "Ir a compras", [
       "Primero mira en tu cuenta si llegó el dinero.",
-      "Si llegó, pulsa ✔ y el rol se da solo. Si no, pulsa ✖."]],
-    ["💲 Cambiar los precios", "#prices-box", "Ir a precios", [
-      "VIP y Premium: escribe el precio como quieres que se vea (por ejemplo $5) y pulsa «Guardar precios».",
-      "Cuadros: su precio está arriba de la lista de cuadros."]],
+      "Si llegó, pulsa ✔. El VIP se da solo; un cuadro queda reservado para quien lo pagó y te falta ponerle la imagen. Si no llegó, pulsa ✖."]],
+    ["💲 Poner precios y elegir qué vender", "#prices-box", "Ir a precios", [
+      "En «Precios y ventas» escribe el precio de VIP, Premium y cada tamaño de cuadro, o pulsa un precio rápido.",
+      "Abre «Ver y elegir» en un tamaño para decidir qué cuadros vendes o poner un precio distinto a uno solo.",
+      "Pulsa «Guardar y publicar». En unos minutos la tienda muestra los precios nuevos.",
+      "Lo que dejes sin precio sale como «Precio muy pronto» y el cliente te pregunta por el chat."]],
     ["💳 Conectar PayPal", "#paypal-box", "Ir a PayPal", [
       "Hace falta una cuenta PayPal Business. Solo se hace una vez.",
       "Abre «Cómo conseguir las dos claves», sigue los 4 pasos y pega las claves.",
@@ -55,10 +57,12 @@ const GUIDE = {
       "A VIP Premium can gift VIP (24 hours) to one person at a time from their in-game tab. Not twice to the same person."]],
     ["✔ Approve a purchase", "#pending-box", "Go to purchases", [
       "First check in your account that the money arrived.",
-      "If it did, press ✔ and the role is given by itself. If not, press ✖."]],
-    ["💲 Change prices", "#prices-box", "Go to prices", [
-      "VIP and Premium: write the price as you want it shown (for example $5) and press “Save prices”.",
-      "Frames: their price is above the list of frames."]],
+      "If it did, press ✔. VIP is given by itself; a frame is kept for its buyer and you only add the picture. If not, press ✖."]],
+    ["💲 Set prices and choose what to sell", "#prices-box", "Go to prices", [
+      "In “Prices and sales” write the price of VIP, Premium and each frame size, or press a quick price.",
+      "Open “See and choose” in a size to decide which frames you sell or give one a different price.",
+      "Press “Save and publish”. In a few minutes the shop shows the new prices.",
+      "Anything without a price shows “Price coming soon” and the customer asks you in the chat."]],
     ["💳 Connect PayPal", "#paypal-box", "Go to PayPal", [
       "You need a PayPal Business account. You only do this once.",
       "Open “How to get the two keys”, follow the 4 steps and paste the keys.",
