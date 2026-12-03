@@ -9,6 +9,7 @@ const ERRORS = {
 };
 const chats = chatOwner($("#chats"), () => token);
 const frameBox = framesOwner($("#frames-admin"), () => token);
+ownerGuide($("#guide-box"));
 const say = t => { $("#msg").textContent = t || ""; };
 const show = id => ["login", "step2", "forgot", "panel"].forEach(x => { $("#" + x).hidden = x !== id; });
 

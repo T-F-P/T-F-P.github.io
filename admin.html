@@ -41,7 +41,8 @@
   </form>
 
   <div id="panel" hidden>
-    <nav class="paylangs panelnav"><a href="#grant-box">VIP</a><a href="#frames-admin">Cuadros · Frames</a><a href="#paypal-box">PayPal</a><a href="#chats">Chat</a></nav>
+    <nav class="paylangs panelnav"><a href="#guide-box">Guía · Guide</a><a href="#grant-box">VIP</a><a href="#frames-admin">Cuadros · Frames</a><a href="#pending-box">Compras · Purchases</a><a href="#prices-box">Precios · Prices</a><a href="#paypal-box">PayPal</a><a href="#chats">Chat</a></nav>
+    <section class="box" id="guide-box"></section>
     <section class="box" id="grant-box">
       <h3>Give VIP · Dar VIP</h3>
       <p class="hint">Write the exact VRChat name. The world gives the role by itself within a few minutes. · Escribe el nombre exacto de VRChat. El mundo da el rol solo en unos minutos.</p>
@@ -84,29 +85,31 @@
       <h3>Paid $1 · Han pagado $1</h3>
       <ul id="members"></ul>
     </section>
-    <section class="box">
-      <h3>Waiting for approval</h3>
-      <p class="hint">Check that you received the payment, then press ✔.</p>
+    <section class="box" id="pending-box">
+      <h3>Waiting for approval · Compras por aprobar</h3>
+      <p class="hint">Check that you received the payment, then press ✔. · Mira que llegó el dinero y pulsa ✔.</p>
       <ul id="pending"></ul>
     </section>
     <section class="box">
-      <h3>Active VIPs</h3>
+      <h3>Active VIPs · VIP activos</h3>
+      <p class="hint">“Remove” takes the role away. “Publish list again” is only for when the world did not get a change. · «Remove» quita el rol. «Publish list again» es solo por si el mundo no recibió un cambio.</p>
       <ul id="active"></ul>
-      <button id="publish" class="btn ghost" type="button">Publish list again</button>
+      <button id="publish" class="btn ghost" type="button">Publish list again · Publicar otra vez</button>
     </section>
-    <section class="box">
-      <h3>VIP prices</h3>
-      <p class="hint">Write them as you want them shown, for example $5. Leave empty to show —</p>
+    <section class="box" id="prices-box">
+      <h3>VIP prices · Precios VIP</h3>
+      <p class="hint">Write them as you want them shown, for example $5. Leave empty to show — · Escríbelos como quieres que se vean, por ejemplo $5. Vacío muestra —</p>
       <form id="planform" class="stack">
         <label for="price-vip">VIP (24 hours)</label>
         <input id="price-vip" maxlength="20" placeholder="$0">
         <label for="price-premium">VIP Premium (30 days)</label>
         <input id="price-premium" maxlength="20" placeholder="$0">
-        <button class="btn ghost">Save prices</button>
+        <button class="btn ghost">Save prices · Guardar precios</button>
       </form>
     </section>
     <section class="box">
-      <h3>How you get paid</h3>
+      <h3>How you get paid · Cómo te pagan</h3>
+      <p class="hint">Links or accounts the buyers see to pay for VIP. · Enlaces o cuentas que ven los compradores para pagar el VIP.</p>
       <form id="payform"></form>
     </section>
     <section id="chats" class="box"></section>
@@ -117,13 +120,14 @@
       <button id="set-owner" class="btn ghost" type="button">Change owner email</button>
       <button id="invite" class="btn ghost" type="button">Send invitation to the owner</button>
     </section>
-    <button id="logout" class="btn ghost" type="button">Log out</button>
+    <button id="logout" class="btn ghost" type="button">Log out · Salir</button>
   </div>
 </main>
 <script src="config.js"></script>
 <script src="pay-editor.js"></script>
 <script src="chat.js"></script>
 <script src="frames.js"></script>
+<script src="guide.js"></script>
 <script src="admin.js"></script>
 </body>
 </html>

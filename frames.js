@@ -70,8 +70,8 @@ function framesPublic(box) {
 
 // ---------- panel del dueño ----------
 const FRAME_O = {
-  en: { title: "VIP frames of the world", steps: "1. Find the number: it is the small neon number on the frame inside the world. 2. Open it here. 3. Paste the image link (or choose a file), write the buyer's name and press “Put on the wall”. The world updates within about 10 minutes.", price: "Price shown on the website", save: "Save price", link: "Image link (https://…)", file: "…or choose a file", who: "Buyer name (only you see it)", put: "Put on the wall", remove: "Remove image", free: "Free", used: "Taken", working: "Working…", done: "Done. It will show in the world within about 10 minutes.", gone: "Removed. The number is back.", need: "Paste a link or choose a file first.", e_link: "That link cannot be opened. It must start with https://", e_notimage: "That link or file is not an image.", e_net: "Could not do it. Try again or sign in again.", confirm: "Remove the image from frame", close: "Close", open: "Open" },
-  es: { title: "Cuadros VIP del mundo", steps: "1. Mira el número: es el numerito en neón del cuadro dentro del mundo. 2. Ábrelo aquí. 3. Pega el enlace de la imagen (o elige un archivo), escribe el nombre del comprador y pulsa «Poner en la pared». El mundo se actualiza en unos 10 minutos.", price: "Precio que se muestra en la web", save: "Guardar precio", link: "Enlace de la imagen (https://…)", file: "…o elige un archivo", who: "Nombre del comprador (solo lo ves tú)", put: "Poner en la pared", remove: "Quitar imagen", free: "Libre", used: "Ocupado", working: "Un momento…", done: "Hecho. En el mundo se verá en unos 10 minutos.", gone: "Quitada. Vuelve a verse el número.", need: "Primero pega un enlace o elige un archivo.", e_link: "No se puede abrir ese enlace. Tiene que empezar por https://", e_notimage: "Ese enlace o archivo no es una imagen.", e_net: "No se pudo hacer. Prueba otra vez o vuelve a entrar.", confirm: "Quitar la imagen del cuadro", close: "Cerrar", open: "Abrir" }
+  en: { title: "VIP frames of the world", steps: ["Find the number: the pink glowing number at the bottom of the frame, inside the world.", "Type it below and press “Open”, or press its photo in the list.", "Choose the picture (file or link), check the preview and press “Put on the wall”.", "Wait about 10 minutes: the world changes by itself."], find: "Frame number", s1: "Step 1 — Picture: choose a file…", s2: "…or paste a link", s3: "Step 2 — Who bought it (only you see it, optional)", s4: "Step 3 — Press the button", preview: "Preview: this is how it will look", now: "Now on the wall", change: "Change the picture", linkprev: "The link picture is checked when you press the button.", price: "Price shown on the website", save: "Save price", link: "Image link (https://…)", file: "…or choose a file", who: "Buyer name (only you see it)", put: "Put on the wall", remove: "Remove image", free: "Free", used: "Taken", working: "Working…", done: "Done. It will show in the world within about 10 minutes.", gone: "Removed. The number is back.", need: "Paste a link or choose a file first.", e_link: "That link cannot be opened. It must start with https://", e_notimage: "That link or file is not an image.", e_net: "Could not do it. Try again or sign in again.", confirm: "Remove the image from frame", close: "Close", open: "Open" },
+  es: { title: "Cuadros VIP del mundo", steps: ["Mira el número: el número rosa que brilla abajo del cuadro, dentro del mundo.", "Escríbelo abajo y pulsa «Abrir», o pulsa su foto en la lista.", "Elige la imagen (archivo o enlace), mira la vista previa y pulsa «Poner en la pared».", "Espera unos 10 minutos: el mundo lo cambia solo."], find: "Número del cuadro", s1: "Paso 1 — La imagen: elige un archivo…", s2: "…o pega un enlace", s3: "Paso 2 — Quién lo compró (solo lo ves tú, opcional)", s4: "Paso 3 — Pulsa el botón", preview: "Vista previa: así quedará", now: "Ahora en la pared", change: "Cambiar la imagen", linkprev: "La imagen del enlace se comprueba al pulsar el botón.", price: "Precio que se muestra en la web", save: "Guardar precio", link: "Enlace de la imagen (https://…)", file: "…o elige un archivo", who: "Nombre del comprador (solo lo ves tú)", put: "Poner en la pared", remove: "Quitar imagen", free: "Libre", used: "Ocupado", working: "Un momento…", done: "Hecho. En el mundo se verá en unos 10 minutos.", gone: "Quitada. Vuelve a verse el número.", need: "Primero pega un enlace o elige un archivo.", e_link: "No se puede abrir ese enlace. Tiene que empezar por https://", e_notimage: "Ese enlace o archivo no es una imagen.", e_net: "No se pudo hacer. Prueba otra vez o vuelve a entrar.", confirm: "Quitar la imagen del cuadro", close: "Cerrar", open: "Abrir" }
 };
 
 // Reduce a 1024 px como máximo y convierte a JPEG (VRChat admite hasta 2048; así pesa poco en Quest)
@@ -114,7 +114,12 @@ function framesOwner(box, getToken) {
       const link = frameEl("input", { type: "url", placeholder: t.link });
       const file = frameEl("input", { type: "file", accept: "image/*" });
       const who = frameEl("input", { placeholder: t.who, maxLength: 64, value: f ? f.who : "" });
-      const put = frameEl("button", { type: "button", className: "btn hot", textContent: t.put });
+      const put = frameEl("button", { type: "button", className: "btn hot", textContent: f ? t.change : t.put });
+      const shot = frameEl("img", { className: "frameshot", alt: "", src: fresh.get(n) || (f ? `frames/${frameFile(n)}?v=${f.v}` : `img/frames/${frameFile(n)}`) });
+      shot.onerror = () => { shot.onerror = null; shot.src = `img/frames/${frameFile(n)}`; };
+      const shotText = frameEl("p", { className: "hint", textContent: t.now });
+      file.onchange = () => { if (file.files[0]) { link.value = ""; shot.src = URL.createObjectURL(file.files[0]); shotText.textContent = t.preview; } };
+      link.oninput = () => { file.value = ""; shotText.textContent = t.linkprev; };
       put.onclick = async () => {
         if (!file.files[0] && !link.value.trim()) { note.textContent = t.need; return; }
         put.disabled = true; note.textContent = t.working;
@@ -135,7 +140,7 @@ function framesOwner(box, getToken) {
           put.disabled = false;
         }
       };
-      const kids = [frameEl("h4", { textContent: `#${n} — ${FRAME_T[lang][frameArea(n)]}` }), link, frameEl("label", { className: "chatfile" }, frameEl("span", { textContent: t.file }), file), who, put];
+      const kids = [frameEl("h4", { textContent: `#${n} — ${FRAME_T[lang][frameArea(n)]}` }), shot, shotText, frameEl("label", { className: "chatfile" }, frameEl("span", { textContent: t.s1 }), file), frameEl("span", { className: "framestep", textContent: t.s2 }), link, frameEl("span", { className: "framestep", textContent: t.s3 }), who, frameEl("span", { className: "framestep", textContent: t.s4 }), put];
       if (f) kids.push(frameEl("button", { type: "button", className: "no", textContent: t.remove, onclick: async () => {
         if (!confirm(`${t.confirm} ${n}?`)) return;
         const r = await call({ action: "frameClear", n });
@@ -146,7 +151,7 @@ function framesOwner(box, getToken) {
     }
 
     const groups = [];
-    const find = frameEl("input", { type: "number", min: 1, max: data.total, placeholder: "# 1–" + data.total, ariaLabel: "#" });
+    const find = frameEl("input", { type: "number", min: 1, max: data.total, placeholder: t.find + " (1–" + data.total + ")", ariaLabel: t.find });
     const jump = frameEl("div", { className: "payrow" }, find, frameEl("button", { type: "button", className: "btn ghost", textContent: t.open, onclick: () => {
       const n = Math.floor(Number(find.value));
       if (n < 1 || n > data.total) return;
@@ -164,8 +169,8 @@ function framesOwner(box, getToken) {
     }
     groups.push(frameEl("h4", { textContent: `${FRAME_T[lang][area]} · #${from}–${to}` }), frameEl("div", { className: "framegrid" }, ...cards));
     }
-    box.replaceChildren(frameEl("h3", { textContent: t.title }), langs, frameEl("p", { className: "hint", textContent: t.steps }),
-      frameEl("p", { className: "hint", textContent: t.price }), priceRow, note, jump, ...groups);
+    box.replaceChildren(frameEl("h3", { textContent: t.title }), langs, frameEl("ol", { className: "steps hint" }, ...t.steps.map(s => frameEl("li", { textContent: s }))),
+      jump, note, frameEl("p", { className: "hint", textContent: t.price }), priceRow, ...groups);
   }
 
   async function load() {
@@ -173,5 +178,6 @@ function framesOwner(box, getToken) {
     const r = await call({ action: "frameList" });
     if (r.ok) { data = r; if (!box.contains(document.activeElement)) draw(); }
   }
+  addEventListener("panellang", () => { lang = localStorage.getItem("payLang") || lang; draw(); });
   return { load, clear: () => { data = null; open = 0; fresh.clear(); box.replaceChildren(); } };
 }
