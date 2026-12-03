@@ -41,6 +41,20 @@
   </form>
 
   <div id="panel" hidden>
+    <nav class="paylangs panelnav"><a href="#grant-box">VIP</a><a href="#frames-admin">Cuadros · Frames</a><a href="#paypal-box">PayPal</a><a href="#chats">Chat</a></nav>
+    <section class="box" id="grant-box">
+      <h3>Give VIP · Dar VIP</h3>
+      <p class="hint">Write the exact VRChat name. The world gives the role by itself within a few minutes. · Escribe el nombre exacto de VRChat. El mundo da el rol solo en unos minutos.</p>
+      <form id="grantform" class="stack" autocomplete="off">
+        <label for="g-name">VRChat name · Nombre de VRChat</label>
+        <input id="g-name" maxlength="64" required>
+        <label for="g-plan">Role · Rol</label>
+        <select id="g-plan"><option value="vip">VIP — 24 hours · 24 horas</option><option value="premium">VIP Premium — 30 days · 30 días</option></select>
+        <button class="btn hot">Give · Dar</button>
+      </form>
+      <p class="hint">VIP Premium can gift a normal VIP (24 hours) to one person at a time inside the world. · El VIP Premium puede regalar un VIP normal (24 horas) a una persona a la vez dentro del mundo.</p>
+    </section>
+    <section id="frames-admin" class="box"></section>
     <section class="box" id="paypal-box">
       <h3>PayPal · $1</h3>
       <p id="pp-state" class="ppstate"></p>
@@ -84,7 +98,7 @@
       <h3>VIP prices</h3>
       <p class="hint">Write them as you want them shown, for example $5. Leave empty to show —</p>
       <form id="planform" class="stack">
-        <label for="price-vip">VIP (7 days)</label>
+        <label for="price-vip">VIP (24 hours)</label>
         <input id="price-vip" maxlength="20" placeholder="$0">
         <label for="price-premium">VIP Premium (30 days)</label>
         <input id="price-premium" maxlength="20" placeholder="$0">
@@ -96,7 +110,6 @@
       <form id="payform"></form>
     </section>
     <section id="chats" class="box"></section>
-    <section id="frames-admin" class="box"></section>
     <section id="admin-only" class="box stack" hidden>
       <h3>Site creator</h3>
       <p class="hint">Owner email: <b id="owner-now"></b></p>

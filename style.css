@@ -157,3 +157,5 @@ button.framecard{cursor:pointer}
 .entry{font-weight:800;font-size:1.15rem;color:var(--gold)}
 #gate-pay[hidden]{display:none}#paypal{margin-top:12px;background:#fff;border-radius:14px;padding:14px}#paypal:empty{display:none}
 .steps{text-align:left;padding-left:22px}.steps li{margin:8px 0}.ppstate{font-weight:800;padding:10px 14px;border-radius:12px}.ppstate.good{background:#0d3b22;color:#8dffbc}.ppstate.bad{background:#4a0c1b;color:#ffb3c1}.ppstate.warn{background:#4a3708;color:#ffe08a}.admin .btn{text-align:center}#pp-form a{color:var(--blue);text-decoration:underline}#pp-form[hidden]{display:none}#pp-env{width:100%;padding:12px;border-radius:12px;background:#12071c;color:var(--text);border:1px solid var(--purple);font:inherit}
+.panelnav{flex-wrap:wrap}
+.panelnav a{border:1px solid var(--purple);color:var(--soft);border-radius:99px;padding:6px 14px;text-decoration:none}

@@ -5,7 +5,7 @@ const ERRORS = {
   auth: "Wrong email or password.", code: "Wrong or expired code.", locked: "Too many wrong tries. Wait 15 minutes.",
   wait: "Wait a minute before asking for another code.", limit: "Too many codes today. Try tomorrow.",
   weak: "The password needs at least 10 characters.", session: "Your session ended. Sign in again.",
-  forbidden: "You do not have access.", paypalkeys: "PayPal did not accept those keys. Check them and the mode. · PayPal no acepta esas claves. Revísalas y el modo.", not_found: "That request no longer exists.", invalid: "Check the data."
+  forbidden: "You do not have access.", paypalkeys: "PayPal did not accept those keys. Check them and the mode. · PayPal no acepta esas claves. Revísalas y el modo.", haspremium: "That person already has VIP Premium. · Esa persona ya tiene VIP Premium.", not_found: "That request no longer exists.", invalid: "Check the data."
 };
 const chats = chatOwner($("#chats"), () => token);
 const frameBox = framesOwner($("#frames-admin"), () => token);
@@ -55,6 +55,7 @@ function row(text, buttons) {
 let prices = { vip: "", premium: "" };
 const planName = p => (p === "premium" ? "VIP Premium " + prices.premium : "VIP " + prices.vip).trim();
 const day = s => new Date(s * 1000).toLocaleDateString();
+const moment = s => new Date(s * 1000).toLocaleString([], { dateStyle: "short", timeStyle: "short" });
 
 function render(r, action) {
   const pp = r.paypal, isOwner = r.role === "owner";
@@ -73,7 +74,7 @@ function render(r, action) {
     ["✖", "no", "Reject", () => confirm(`Reject ${p.name}?`) && send("reject", { id: p.id })]
   ])));
   if (!r.pending.length) $("#pending").append(row("Nobody is waiting.", []));
-  $("#active").replaceChildren(...r.active.map(a => row(`${a.name} — ${a.plan === "premium" ? "VIP Premium" : "VIP"} — until ${day(a.exp)}`, [
+  $("#active").replaceChildren(...r.active.map(a => row(`${a.name} — ${a.plan === "premium" ? "VIP Premium" : "VIP"} — until ${moment(a.exp)}`, [
     ["Remove", "no", "Remove VIP", () => confirm(`Remove VIP from ${a.name}?`) && send("revoke", { name: a.name })]
   ])));
   if (!r.active.length) $("#active").append(row("No active VIPs.", []));
@@ -120,6 +121,15 @@ $("#forgot").addEventListener("submit", async e => {
   e.preventDefault();
   const r = await call({ action: "setPassword", email: $("#f-email").value, code: $("#f-code").value, password: $("#f-pass").value });
   if (r.ok) { $("#f-code").value = $("#f-pass").value = ""; show("login"); say("Password saved. Sign in now."); }
+});
+$("#grantform").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = $("#g-name").value.trim(), label = $("#g-plan").selectedOptions[0].textContent;
+  if (!confirm(`${name}: ${label}?`)) return;
+  if (await send("grant", { name, plan: $("#g-plan").value })) {
+    $("#g-name").value = "";
+    if (!$("#msg").textContent) say(`Done: ${name}. · Hecho: ${name}.`);
+  }
 });
 $("#planform").addEventListener("submit", async e => {
   e.preventDefault();

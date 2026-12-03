@@ -58,8 +58,8 @@ Collares VIP
 Elige un collar con joyas del expositor y luce tu estatus.
 Elige tu corona
 Dos formas de entrar en el círculo.
-/ semana
-Dura 7 días desde que lo recibes
+/ 24 horas
+Dura 24 horas desde que lo recibes
 Corona VIP sobre tu cabeza
 Zonas VIP y salas privadas
 Acceso a escenario, backstage, barra y cabina DJ
@@ -77,7 +77,7 @@ Cómo funciona regalar un VIP
 Con Premium, abre la pestaña GIFT VIP dentro del mundo.
 Elige a un amigo de la lista. Solo uno a la vez.
 Tu amigo recibe VIP con todos sus accesos.
-Dura hasta que acabe tu Premium, salvo que se lo quites o lo pases.
+Dura 24 horas, salvo que se lo quites antes.
 La oficina del jefe no está incluida en ningún VIP.
 Vienen más cosas VIP
 Nuevas ventajas, juegos y sorpresas para los VIP. Atentos.
@@ -89,7 +89,7 @@ Preguntas
 ¿Cómo recibo mi VIP?
 Paga tu plan, dile al dueño o al equipo tu nombre exacto de VRChat y te dan el rol dentro del mundo.
 ¿Se renueva solo?
-No. El VIP acaba a la semana y el Premium al mes. El mundo no cobra nada automáticamente.
+No. El VIP acaba a las 24 horas y el Premium al mes. El mundo no cobra nada automáticamente.
 ¿Puedo regalar más de un VIP?
 No. Premium incluye un VIP regalado a la vez. Puedes pasarlo a otra persona.
 ¿Quién puede entrar?
@@ -121,8 +121,8 @@ Coleiras VIP
 Escolha uma coleira com joias no expositor e mostre seu status.
 Escolha sua coroa
 Duas formas de entrar no círculo.
-/ semana
-Dura 7 dias a partir do recebimento
+/ 24 horas
+Dura 24 horas a partir do recebimento
 Coroa VIP sobre a cabeça
 Áreas VIP e salas privadas
 Acesso ao palco, bastidores, bar e cabine do DJ
@@ -140,7 +140,7 @@ Como funciona presentear um VIP
 Com o Premium, abra a aba GIFT VIP dentro do mundo.
 Escolha um amigo da lista. Apenas um por vez.
 Seu amigo recebe VIP com todos os acessos.
-Dura até o fim do seu Premium, a menos que você retire ou repasse.
+Dura 24 horas, a menos que você retire antes.
 O escritório do chefe não está incluído em nenhum VIP.
 Mais diversão VIP vem aí
 Novas vantagens, jogos e surpresas para VIPs. Fique ligado.
@@ -152,7 +152,7 @@ Dúvidas
 Como recebo meu VIP?
 Pague o plano, informe ao dono ou à equipe seu nome exato no VRChat e receba o cargo no mundo.
 Renova sozinho?
-Não. O VIP acaba em uma semana e o Premium em um mês. O mundo não cobra nada automaticamente.
+Não. O VIP acaba em 24 horas e o Premium em um mês. O mundo não cobra nada automaticamente.
 Posso presentear mais de um VIP?
 Não. O Premium inclui um VIP por vez. Você pode passá-lo a outra pessoa.
 Quem pode entrar?
@@ -184,8 +184,8 @@ Colliers VIP
 Choisis un collier à bijoux dans la vitrine et affiche ton statut.
 Choisis ta couronne
 Deux façons d'entrer dans le cercle.
-/ semaine
-Valable 7 jours à partir de la réception
+/ 24 heures
+Valable 24 heures à partir de la réception
 Couronne VIP au-dessus de la tête
 Espaces VIP et salles privées
 Accès à la scène, aux coulisses, au bar et à la cabine DJ
@@ -203,7 +203,7 @@ Comment offrir un VIP
 En Premium, ouvre l'onglet GIFT VIP dans le monde.
 Choisis un ami dans la liste. Un seul à la fois.
 Ton ami reçoit le VIP avec tous ses accès.
-Il dure jusqu'à la fin de ton Premium, sauf si tu le reprends ou le transfères.
+Il dure 24 heures, sauf si tu le reprends avant.
 Le bureau du patron n'est inclus dans aucun VIP.
 D'autres surprises VIP arrivent
 De nouveaux avantages, jeux et surprises pour les VIP.
@@ -215,7 +215,7 @@ Questions
 Comment recevoir mon VIP ?
 Paie ton offre, donne ton nom VRChat exact au propriétaire ou à l'équipe, et reçois le rôle dans le monde.
 Le VIP se renouvelle-t-il ?
-Non. Le VIP dure une semaine et le Premium un mois. Le monde ne prélève rien automatiquement.
+Non. Le VIP dure 24 heures et le Premium un mois. Le monde ne prélève rien automatiquement.
 Puis-je offrir plusieurs VIP ?
 Non. Premium inclut un seul VIP offert à la fois, que tu peux transférer.
 Qui peut venir ?
@@ -247,8 +247,8 @@ VIP-Halsbänder
 Such dir ein Schmuckhalsband aus der Vitrine und zeig deinen Status.
 Wähle deine Krone
 Zwei Wege in den inneren Kreis.
-/ Woche
-Gilt 7 Tage ab Erhalt
+/ 24 Stunden
+Gilt 24 Stunden ab Erhalt
 VIP-Krone über deinem Kopf
 VIP-Bereiche und Privaträume
 Zugang zu Bühne, Backstage, Bar und DJ-Pult
@@ -266,7 +266,7 @@ So verschenkst du ein VIP
 Öffne als Premium in der Welt den Reiter GIFT VIP.
 Wähle einen Freund aus der Liste. Immer nur einen.
 Dein Freund erhält VIP mit allen Zugängen.
-Es gilt bis dein Premium endet, außer du nimmst es zurück oder gibst es weiter.
+Es gilt 24 Stunden, außer du nimmst es vorher zurück.
 Das Chefbüro ist in keinem VIP enthalten.
 Mehr VIP-Spaß kommt
 Neue Vorteile, Spiele und Überraschungen für VIPs.
@@ -278,7 +278,7 @@ Fragen
 Wie bekomme ich mein VIP?
 Bezahle, nenne dem Besitzer oder dem Team deinen genauen VRChat-Namen und erhalte die Rolle in der Welt.
 Verlängert es sich selbst?
-Nein. VIP endet nach einer Woche, Premium nach einem Monat. Die Welt bucht nichts automatisch ab.
+Nein. VIP endet nach 24 Stunden, Premium nach einem Monat. Die Welt bucht nichts automatisch ab.
 Kann ich mehrere VIPs verschenken?
 Nein. Premium enthält ein verschenktes VIP, das du weitergeben kannst.
 Wer darf rein?
@@ -310,8 +310,8 @@ VIPチョーカー
 展示台から宝石のチョーカーを選んでステータスを示そう。
 王冠を選ぼう
 特別な仲間になる2つの方法。
-/ 週
-受け取った日から7日間
+/ 24時間
+受け取ってから24時間
 頭の上のVIP王冠
 VIPエリアとプライベートルーム
 ステージ、楽屋、バー、DJブースに入場可
@@ -329,7 +329,7 @@ VIPのプレゼント方法
 Premiumはワールド内でGIFT VIPタブを開きます。
 リストから友達を1人選びます。同時に1人だけ。
 友達はVIPのすべてのアクセスを得ます。
-取り消しや譲渡がなければ、あなたのPremium終了まで有効です。
+取り消さなければ24時間有効です。
 ボスのオフィスはどのVIPにも含まれません。
 VIPのお楽しみはまだ増えます
 新しい特典やゲームを準備中です。お楽しみに。
@@ -341,7 +341,7 @@ VIPのお楽しみはまだ増えます
 VIPはどうやって受け取りますか？
 支払い後、正確なVRChat名をオーナーか共同オーナーに伝えると、ワールド内で付与されます。
 自動更新されますか？
-いいえ。VIPは1週間、Premiumは1か月で終了します。ワールドが自動で請求することはありません。
+いいえ。VIPは24時間、Premiumは1か月で終了します。ワールドが自動で請求することはありません。
 VIPを複数プレゼントできますか？
 いいえ。同時に1つだけです。別の人に移せます。
 誰が参加できますか？
