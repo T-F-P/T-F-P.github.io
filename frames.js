@@ -127,7 +127,6 @@ function framesOwner(box, getToken) {
     const t = FRAME_O[lang];
     const used = new Map(data.frames.map(f => [f.n, f])), booked = new Map(data.reserved.map(r => [r.n, r.who])), off = new Set(data.setup.off);
     const note = frameEl("p", { className: "paynote", role: "status", textContent: message || data.publishError || "" });
-    const langs = frameEl("div", { className: "paylangs" }, ...["en", "es"].map(code => frameEl("button", { type: "button", className: code === lang ? "on" : "", textContent: code === "en" ? "English" : "Español", onclick: () => { lang = code; localStorage.setItem("payLang", code); draw(); } })));
     function editor(n) {
       const f = used.get(n);
       const link = frameEl("input", { type: "url", placeholder: t.link });
@@ -188,7 +187,7 @@ function framesOwner(box, getToken) {
     }
     groups.push(frameEl("h4", { textContent: `${FRAME_T[lang][area]} · #${from}–${to}` }), frameEl("div", { className: "framegrid" }, ...cards));
     }
-    box.replaceChildren(frameEl("h3", { textContent: t.title }), langs, frameEl("ol", { className: "steps hint" }, ...t.steps.map(s => frameEl("li", { textContent: s }))),
+    box.replaceChildren(frameEl("h3", { textContent: t.title }), frameEl("ol", { className: "steps hint" }, ...t.steps.map(s => frameEl("li", { textContent: s }))),
       jump, note, frameEl("a", { className: "btn ghost", href: "#prices-box", textContent: t.goprices }), ...groups);
   }
 

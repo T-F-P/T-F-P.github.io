@@ -64,10 +64,6 @@ function renderPayEditor(form, pay, onSave) {
     const t = PAY_TEXT[lang];
     const note = el("p", { className: "paynote", textContent: state.dirty ? t.unsaved : "" });
     const touch = () => { state.dirty = true; note.textContent = t.unsaved; };
-    const langs = el("div", { className: "paylangs" }, ...["en", "es"].map(code => el("button", {
-      type: "button", className: code === lang ? "on" : "", textContent: code === "en" ? "English" : "Español",
-      onclick: () => { lang = code; localStorage.setItem("payLang", code); draw(); }
-    })));
 
     const cards = PAY_METHODS.map((m, i) => {
       const input = el("input", { value: state.main[i], placeholder: t.you, ariaLabel: m.label, autocomplete: "off", spellcheck: false });
@@ -95,7 +91,7 @@ function renderPayEditor(form, pay, onSave) {
     const add = el("button", { type: "button", className: "link", textContent: t.add, hidden: state.other.length >= 4,
       onclick: () => { state.other.push({ label: "", value: "" }); touch(); draw(); } });
 
-    form.replaceChildren(langs, el("p", { className: "hint", textContent: t.intro }), ...cards,
+    form.replaceChildren(el("p", { className: "hint", textContent: t.intro }), ...cards,
       el("div", { className: "paycard" }, el("h4", { textContent: t.other }), ...others, add),
       note, el("button", { className: "btn hot", textContent: t.save }), el("p", { className: "hint", textContent: t.after }));
 
@@ -108,5 +104,6 @@ function renderPayEditor(form, pay, onSave) {
       await onSave(list, t.saved);
     };
   }
+  form.redraw = () => { lang = localStorage.getItem("payLang") || lang; draw(); };
   draw();
 }

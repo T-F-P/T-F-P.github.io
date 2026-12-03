@@ -220,3 +220,15 @@ button.framecard{cursor:pointer}
 .legal section{text-align:left}.legal h3{margin:18px 0 6px}.legal p{margin:6px 0}
 #promo-box h4,#robot-box h4{margin-top:18px}
 .promofield select,#gate-manual select{padding:12px;border-radius:12px;background:#12071c;color:var(--text);border:1px solid var(--purple);font:inherit}
+
+/* Panel por menús y bolita de idiomas */
+html[lang=es] .en,html:not([lang=es]) .es{display:none}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;position:sticky;top:0;z-index:5;background:rgba(11,5,16,.94);padding:10px 4px;border-bottom:1px solid var(--purple);margin-bottom:8px}
+.tabs button{background:#170a22;color:var(--text);border:1px solid var(--purple);border-radius:14px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}
+.tabs button.on{background:linear-gradient(90deg,var(--red),var(--purple));border-color:var(--pink)}
+.tabs button[hidden],.page[hidden],#gate-boss[hidden],#boss-pass2[hidden],#boss-help[hidden],#start-box[hidden]{display:none}
+.tabs i{font-style:normal;background:var(--gold);color:#2a1500;border-radius:99px;padding:1px 8px;margin-left:6px;font-size:.8rem}.tabs i[hidden]{display:none}
+.pagelead{text-align:center;color:var(--gold);font-size:1.1rem;margin:14px 0}
+#panel section{scroll-margin-top:130px}#startlist li{margin:8px 0;font-size:1.05rem}
+.ownerlink{color:var(--gold)!important;font-weight:800}
+@media(max-width:700px){.tabs{position:static}.tabs button{flex:1 1 44%;padding:12px 8px}}

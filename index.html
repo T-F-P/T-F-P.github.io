@@ -68,6 +68,14 @@
           <button id="gate-back" class="link" type="button" data-i="acc_other">Use another email</button>
         </form>
       </div>
+      <form id="gate-boss" class="stack" hidden>
+        <h3>♛ <span id="boss-title"></span></h3>
+        <p id="boss-text" class="hint"></p>
+        <input id="boss-pass" type="password" autocomplete="current-password" required>
+        <input id="boss-pass2" type="password" autocomplete="new-password">
+        <button class="btn gold" id="boss-go"></button>
+        <a class="link" id="boss-help" href="admin.html#start"></a>
+      </form>
       <button id="gate-go" class="btn hot" type="button" data-i="gate_go" hidden>Enter</button>
       <div id="gate-pay" hidden><p data-i="gate_paynow">Last step: pay $1 with PayPal / 💳 / Cash App. The door opens by itself.</p><div id="paypal"></div><button id="gate-card" class="btn gold" type="button" hidden></button><div id="gate-manual"></div></div>
       <p id="gate-msg" role="status"></p>

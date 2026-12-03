@@ -86,6 +86,7 @@ $("#mailform").addEventListener("submit", e => {
 $("#codeform").addEventListener("submit", e => {
   e.preventDefault();
   submit(e.target, { action: "userVerify", email: $("#mail").value, code: $("#mailcode").value }, r => {
+    if (r.boss) { location.href = "admin.html"; return; }
     account = { token: r.token, email: r.email };
     localStorage.setItem("account", JSON.stringify(account));
     $("#mailcode").value = "";

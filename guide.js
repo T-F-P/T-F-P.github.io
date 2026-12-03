@@ -13,14 +13,14 @@ const GUIDE = {
     ["🏦 Poner cómo te pagan", "#pay-box", "Ir a cobros", [
       "PayPal y tarjeta cobran solos. Aquí pones otras formas, como una transferencia al banco, que apruebas tú a mano.",
       "Escribe tu enlace o cuenta de pago. Es lo que verá quien compre.",
-      "Guarda. Cuando alguien pague, aparecerá en «Compras por aprobar»."]],
+      "Guarda. Cuando alguien pague, aparecerá en «Ventas»."]],
     ["💲 Poner precios y elegir qué vender", "#prices-box", "Ir a precios", [
-      "En «Precios y ventas» escribe el precio de VIP, Premium y cada tamaño de cuadro, o pulsa un precio rápido.",
+      "En «Precios» escribe el precio de VIP, Premium y cada tamaño de cuadro, o pulsa un precio rápido.",
       "Abre «Ver y elegir» en un tamaño para decidir qué cuadros vendes o poner un precio distinto a uno solo.",
       "Pulsa «Guardar y publicar». En unos minutos la tienda muestra los precios nuevos.",
       "Lo que dejes sin precio sale como «Precio muy pronto» y el cliente te pregunta por el chat."]],
     ["✔ Aprobar una compra", "#pending-box", "Ir a compras", [
-      "Las ventas con PayPal y tarjeta en la tienda se aprueban solas: mira «Ventas». Esto es para otros pagos. Primero mira en tu cuenta si llegó el dinero.",
+      "Las ventas con PayPal y tarjeta en la tienda se aprueban solas: Esto es para otros pagos. Primero mira en tu cuenta si llegó el dinero.",
       "Si llegó, pulsa ✔. El VIP se da solo; un cuadro queda reservado para quien lo pagó y te falta ponerle la imagen. Si no llegó, pulsa ✖."]],
     ["🤖 Avisos y aprobar pagos", "#robot-box", "Ir al robot", [
       "Cuando alguien paga, el robot te manda un correo. Entra en la web y mira «El robot te cuenta».",
@@ -29,7 +29,7 @@ const GUIDE = {
       "Para que el robot encuentre pagos de PayPal por su número: en developer.paypal.com abre tu App y activa «Transaction Search»."]],
     ["💵 Cobrar con Cash App", "#pay-box", "Ir a cobros", [
       "Fácil: escribe tu $cashtag en «Cómo te pagan». La gente te paga y tú apruebas.",
-      "Automático: en Stripe activa «Cash App Pay» (solo cuentas de Estados Unidos)."]],
+      "Automático: en Stripe activa «Cash App Pay» (con precios en dólares)."]],
     ["🎉 Ofertas, códigos y sorteos", "#promo-box", "Ir a ofertas", [
       "Oferta: elige qué rebajas, cuánto y hasta cuándo. Termina sola.",
       "Código: créalo, cópialo y dáselo a quien gane un premio.",
@@ -39,7 +39,7 @@ const GUIDE = {
       "Abre la conversación, escribe tu respuesta y envíala."]],
     ["🖼 Cambiar la imagen de un cuadro", "#frames-admin", "Ir a los cuadros", [
       "En el mundo, acércate al cuadro y mira el número rosa que brilla abajo. Ese es su número.",
-      "En la sección «Cuadros», escribe ese número y pulsa «Abrir». También puedes buscarlo por su foto.",
+      "En el menú «Cuadros», escribe ese número y pulsa «Abrir». También puedes buscarlo por su foto.",
       "Elige la imagen: sube un archivo de tu teléfono o PC, o pega un enlace.",
       "Mira la vista previa. Si está bien, pulsa «Poner en la pared».",
       "Espera unos 10 minutos. El mundo lo cambia solo: no hay que subir nada a VRChat.",
@@ -72,14 +72,14 @@ const GUIDE = {
     ["🏦 Set how people pay you", "#pay-box", "Go to payments", [
       "PayPal and card work by themselves. Here you set other ways, such as a bank transfer, that you approve by hand.",
       "Write your payment link or account. It is what buyers will see.",
-      "Save. When someone pays, it shows in “Waiting for approval”."]],
+      "Save. When someone pays, it shows in “Sales”."]],
     ["💲 Set prices and choose what to sell", "#prices-box", "Go to prices", [
-      "In “Prices and sales” write the price of VIP, Premium and each frame size, or press a quick price.",
+      "In “Prices” write the price of VIP, Premium and each frame size, or press a quick price.",
       "Open “See and choose” in a size to decide which frames you sell or give one a different price.",
       "Press “Save and publish”. In a few minutes the shop shows the new prices.",
       "Anything without a price shows “Price coming soon” and the customer asks you in the chat."]],
     ["✔ Approve a purchase", "#pending-box", "Go to purchases", [
-      "PayPal and card sales in the shop are approved by themselves: see “Sales”. This is for other payments. First check that the money arrived.",
+      "PayPal and card sales in the shop are approved by themselves: This is for other payments. First check that the money arrived.",
       "If it did, press ✔. VIP is given by itself; a frame is kept for its buyer and you only add the picture. If not, press ✖."]],
     ["🤖 Notices and approving payments", "#robot-box", "Go to robot", [
       "When someone pays, the robot emails you. Open the website and look at “The robot says”.",
@@ -88,7 +88,7 @@ const GUIDE = {
       "So the robot can find PayPal payments by their number: open your App in developer.paypal.com and turn on “Transaction Search”."]],
     ["💵 Get paid with Cash App", "#pay-box", "Go to payments", [
       "Easy: write your $cashtag in “How you get paid”. People pay you and you approve.",
-      "Automatic: turn on “Cash App Pay” in Stripe (US accounts only)."]],
+      "Automatic: turn on “Cash App Pay” in Stripe (with prices in dollars)."]],
     ["🎉 Offers, codes and giveaways", "#promo-box", "Go to offers", [
       "Offer: choose what, how much and until when. It ends by itself.",
       "Code: create it, copy it and give it to a winner.",
@@ -124,12 +124,12 @@ function ownerGuide(box) {
   const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
   function draw() {
     const g = GUIDE[lang];
-    const langs = el("div", { className: "paylangs" }, ...["es", "en"].map(c => el("button", { type: "button", className: c === lang ? "on" : "", textContent: c === "es" ? "Español" : "English", onclick: () => { lang = c; localStorage.setItem("payLang", c); draw(); dispatchEvent(new Event("panellang")); } })));
-    box.replaceChildren(el("h3", { textContent: g.title }), langs, el("p", { className: "hint", textContent: g.lead }),
+    box.replaceChildren(el("h3", { textContent: g.title }), el("p", { className: "hint", textContent: g.lead }),
       ...g.items.map(([name, href, go, steps]) => el("details", {}, el("summary", { textContent: name }),
         el("ol", { className: "steps" }, ...steps.map(s => el("li", { textContent: s }))), el("a", { className: "btn ghost", href, textContent: go }))),
       el("h4", { textContent: g.faqTitle }),
       ...g.faq.map(([q, a]) => el("details", {}, el("summary", { textContent: q }), el("p", { textContent: a }))));
   }
+  addEventListener("panellang", () => { lang = localStorage.getItem("payLang") || lang; draw(); });
   draw();
 }

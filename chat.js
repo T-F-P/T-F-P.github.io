@@ -88,6 +88,7 @@ function chatBuyer() {
       if (step === "mail") email = input.value;
       const r = await call(step === "mail" ? { action: "userCode", email } : { action: "userVerify", email, code: input.value });
       if (!r.ok) { note.textContent = errorText(t, r.error); return; }
+      if (r.boss) { location.href = "admin.html"; return; }
       if (step === "mail") return signIn("code");
       localStorage.setItem("account", JSON.stringify({ token: r.token, email: r.email }));
       conversation();
@@ -164,32 +165,32 @@ function chatOwner(box, getToken) {
   const people = chatEl("ul");
   const view = chatEl("div");
   const note = chatEl("p", { className: "paynote", role: "status" });
-  const refresh = chatEl("button", { type: "button", className: "btn ghost", textContent: "Check for new messages", onclick: () => load() });
-  box.append(chatEl("h3", { textContent: "Private messages (payment screenshots)" }),
-    chatEl("p", { className: "hint", textContent: "1. Click a name. 2. Look at the screenshot AND check in your payment app that the money really arrived (a screenshot can be faked). 3. Approve them above, under “Waiting for approval”. PayPal and card payments made in the shop are approved by themselves; the 🤖 also checks PayPal transaction IDs. Chats with no activity are deleted after 90 days." }),
+  const refresh = chatEl("button", { type: "button", className: "btn ghost", textContent: "⟦Check for new messages¦Mirar si hay mensajes nuevos⟧", onclick: () => load() });
+  box.append(chatEl("h3", { textContent: "🔒 ⟦Private messages¦Mensajes privados⟧" }),
+    chatEl("p", { className: "hint", textContent: "⟦1. Press a name. 2. Look at the screenshot AND check that the money really arrived (a screenshot can be fake). 3. Approve it in “Sales”. Chats without activity are deleted after 90 days.¦1. Pulsa un nombre. 2. Mira la captura Y comprueba que el dinero llegó de verdad (una captura puede ser falsa). 3. Apruébalo en «Ventas». Los chats sin actividad se borran a los 90 días.⟧" }),
     refresh, people, view, note);
   const call = async data => {
     try {
       const r = await api({ ...data, token: getToken() });
-      note.textContent = r.ok ? "" : "Could not do that. Sign in again if it keeps happening.";
+      note.textContent = r.ok ? "" : "⟦Could not do that. Sign in again if it keeps happening.¦No se pudo. Si sigue pasando, entra otra vez.⟧";
       return r;
-    } catch { note.textContent = "Cannot reach the server."; return { ok: false }; }
+    } catch { note.textContent = "⟦Cannot reach the server.¦No se puede conectar con el servidor.⟧"; return { ok: false }; }
   };
 
   function open(id, r) {
     const list = chatEl("div", { className: "chatlist" });
-    const answer = chatEl("textarea", { placeholder: "Write a reply", maxLength: 500, rows: 2, required: true });
-    const form = chatEl("form", { className: "stack" }, answer, chatEl("button", { className: "btn hot", textContent: "Send reply" }));
+    const answer = chatEl("textarea", { placeholder: "⟦Write a reply¦Escribe una respuesta⟧", maxLength: 500, rows: 2, required: true });
+    const form = chatEl("form", { className: "stack" }, answer, chatEl("button", { className: "btn hot", textContent: "⟦Send reply¦Enviar respuesta⟧" }));
     form.onsubmit = async e => {
       e.preventDefault();
       const done = await call({ action: "chatReply", id, text: answer.value });
       if (done.ok) open(id, done);
     };
-    const remove = chatEl("button", { type: "button", className: "no", textContent: "Delete this chat", onclick: async () => {
-      if (confirm(`Delete the chat with ${r.name} and its screenshots?`) && (await call({ action: "chatDelete", id })).ok) { view.replaceChildren(); load(); }
+    const remove = chatEl("button", { type: "button", className: "no", textContent: "⟦Delete this chat¦Borrar este chat⟧", onclick: async () => {
+      if (confirm(`⟦Delete this chat and its screenshots?¦¿Borrar este chat y sus capturas?⟧\n${r.name}`) && (await call({ action: "chatDelete", id })).ok) { view.replaceChildren(); load(); }
     } });
     view.replaceChildren(chatEl("h4", { textContent: `${r.name} — ${r.email}` }), list, form, remove);
-    chatBubbles(list, r.messages, { user: r.name, owner: "You", bot: "🤖" }, img => call({ action: "chatImage", id, img }));
+    chatBubbles(list, r.messages, { user: r.name, owner: "⟦You¦Tú⟧", bot: "🤖" }, img => call({ action: "chatImage", id, img }));
   }
 
   async function load() {
@@ -197,12 +198,12 @@ function chatOwner(box, getToken) {
     const r = await call({ action: "chatList" });
     if (!r.ok) return;
     people.replaceChildren(...r.threads.map(t => chatEl("li", {},
-      chatEl("span", { textContent: `${t.unread ? "🔴 " + t.unread + " new — " : ""}${t.name} — ${t.email} — ${new Date(t.last * 1000).toLocaleDateString()}` }),
-      chatEl("button", { type: "button", className: "yes", textContent: "Open", onclick: async () => {
+      chatEl("span", { textContent: `${t.unread ? "🔴 " + t.unread + " ⟦new¦nuevos⟧ — " : ""}${t.name} — ${t.email} — ${new Date(t.last * 1000).toLocaleDateString()}` }),
+      chatEl("button", { type: "button", className: "yes", textContent: "⟦Open¦Abrir⟧", onclick: async () => {
         const one = await call({ action: "chatOpen", id: t.id });
         if (one.ok) { open(t.id, one); load(); }
       } }))));
-    if (!r.threads.length) people.append(chatEl("li", { textContent: "No messages yet." }));
+    if (!r.threads.length) people.append(chatEl("li", { textContent: "⟦No messages yet.¦Todavía no hay mensajes.⟧" }));
   }
   return { load, clear: () => { people.replaceChildren(); view.replaceChildren(); chatImages.clear(); } };
 }

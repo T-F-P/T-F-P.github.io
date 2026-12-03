@@ -108,3 +108,13 @@ function insideExtras(parent) {
   draw();
   api({ action: "giftList", token: account.token }).then(r => { if (r.ok) { raffles = r.raffles; draw(); } }).catch(() => {});
 }
+
+// Puerta del dueño
+const BOSS_T = {
+  en: ["Owner panel", "We recognized you as the owner. Type your password.", "Welcome, owner! Create your password (10 characters or more). You will need it every time.", "Password", "Repeat the password", "Open my panel", "I forgot my password", "The two passwords are not the same.", "Wrong password.", "Too many wrong tries. Wait 15 minutes.", "The password needs at least 10 characters.", "That took too long. Reload the page and start again."],
+  es: ["Panel del dueño", "Te hemos reconocido como dueño. Escribe tu contraseña.", "¡Te damos la bienvenida! Crea tu contraseña (10 caracteres o más). Te la pediremos cada vez.", "Contraseña", "Repite la contraseña", "Abrir mi panel", "No recuerdo mi contraseña", "Las dos contraseñas no son iguales.", "Contraseña incorrecta.", "Demasiados fallos. Espera 15 minutos.", "La contraseña necesita 10 caracteres o más.", "Ha pasado demasiado tiempo. Recarga la página y empieza otra vez."],
+  pt: ["Painel do dono", "Reconhecemos você como dono. Escreva sua senha.", "Boas-vindas! Crie sua senha (10 caracteres ou mais). Ela será pedida sempre.", "Senha", "Repita a senha", "Abrir meu painel", "Esqueci minha senha", "As duas senhas não são iguais.", "Senha errada.", "Muitos erros. Espere 15 minutos.", "A senha precisa de 10 caracteres ou mais.", "Demorou demais. Recarregue a página e comece de novo."],
+  fr: ["Espace propriétaire", "Nous vous avons reconnu comme propriétaire. Écrivez votre mot de passe.", "Bienvenue ! Créez votre mot de passe (10 caractères ou plus). Il sera demandé à chaque fois.", "Mot de passe", "Répétez le mot de passe", "Ouvrir mon espace", "Mot de passe oublié", "Les deux mots de passe sont différents.", "Mot de passe incorrect.", "Trop d'erreurs. Attendez 15 minutes.", "Il faut au moins 10 caractères.", "Trop de temps. Rechargez la page et recommencez."],
+  de: ["Besitzerbereich", "Wir haben dich als Besitzer erkannt. Gib dein Passwort ein.", "Willkommen! Erstelle dein Passwort (mindestens 10 Zeichen). Du brauchst es jedes Mal.", "Passwort", "Passwort wiederholen", "Meinen Bereich öffnen", "Passwort vergessen", "Die Passwörter sind nicht gleich.", "Falsches Passwort.", "Zu viele Fehler. Warte 15 Minuten.", "Das Passwort braucht mindestens 10 Zeichen.", "Zu lange gewartet. Lade die Seite neu und beginne noch einmal."],
+  ja: ["オーナー画面", "オーナーとして確認しました。パスワードを入力してください。", "ようこそ！パスワードを作ってください（10文字以上）。毎回必要です。", "パスワード", "もう一度入力", "オーナー画面を開く", "パスワードを忘れた", "2つのパスワードが違います。", "パスワードが違います。", "失敗が多すぎます。15分待ってください。", "パスワードは10文字以上必要です。", "時間切れです。ページを読み込み直してください。"]
+};

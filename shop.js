@@ -107,7 +107,8 @@ function forumView(box, getToken, boss) {
   box.replaceChildren(rules, list, form, note, bans);
   const t = () => shopLang();
   if (!boss) box.prepend(shopEl("h3", { textContent: "💡 " + xLang().sugg }), shopEl("p", { className: "hint", textContent: xLang().sugglead }));
-  rules.textContent = t().rules; msg.placeholder = t().write; send.textContent = t().send;
+  const words = () => { rules.textContent = t().rules; msg.placeholder = t().write; send.textContent = t().send; };
+  words(); addEventListener("panellang", words);
   name.placeholder = typeof CHAT_T !== "undefined" ? (CHAT_T[document.documentElement.lang] || CHAT_T.en).name : "VRChat";
   const errs = () => ({ wait: t().wait, links: t().links, name: t().badname, banned: t().banned, limit: t().limit });
   let sign = "";
@@ -124,7 +125,7 @@ function forumView(box, getToken, boss) {
     list.replaceChildren(...r.messages.map(m => {
       const tools = shopEl("div", { className: "forumtools" });
       if (boss || m.mine) tools.append(small(t().del, () => call({ action: "forumDelete", id: m.id })));
-      if (boss && !m.boss) tools.append(small("Expulsar · Ban", () => confirm(`¿Expulsar a ${m.name} del chat público? · Ban?`) && call({ action: "forumBan", id: m.id })));
+      if (boss && !m.boss) tools.append(small("⟦Ban¦Expulsar⟧", () => confirm(`⟦Ban from the public chat?¦¿Expulsar del chat público?⟧\n${m.name}`) && call({ action: "forumBan", id: m.id })));
       if (!boss && !m.mine && !m.boss) tools.append(small(t().report, async () => { if ((await call({ action: "forumReport", id: m.id })).ok) note.textContent = t().reported; }));
       return shopEl("div", { className: "bubble " + (m.boss ? "owner" : m.mine ? "mine" : "user") },
         shopEl("small", { textContent: `${m.boss ? "♛ " : ""}${m.name} · ${new Date(m.t * 1000).toLocaleString([], { dateStyle: "short", timeStyle: "short" })}${m.rep ? " · 🚩 " + m.rep : ""}` }),
@@ -133,7 +134,7 @@ function forumView(box, getToken, boss) {
     if (!r.messages.length) list.append(shopEl("p", { className: "hint", textContent: t().empty }));
     list.scrollTop = list.scrollHeight;
     if (r.banned) { form.hidden = true; note.textContent = t().banned; }
-    if (boss) bans.replaceChildren(...r.bans.map(b => shopEl("li", {}, shopEl("span", { textContent: "🚫 " + b.name }), small("Perdonar · Unban", () => call({ action: "forumUnban", uid: b.uid }), "yes"))));
+    if (boss) bans.replaceChildren(...r.bans.map(b => shopEl("li", {}, shopEl("span", { textContent: "🚫 " + b.name }), small("⟦Unban¦Perdonar⟧", () => call({ action: "forumUnban", uid: b.uid }), "yes"))));
   }
   form.onsubmit = async e => {
     e.preventDefault();

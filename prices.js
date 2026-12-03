@@ -69,7 +69,6 @@ function ownerPrices(box, getToken, onSaved) {
     };
     drawSum();
     box.replaceChildren(el("h3", { textContent: t.title }),
-      el("div", { className: "paylangs" }, ...["es", "en"].map(c => el("button", { type: "button", className: c === lang ? "on" : "", textContent: c === "es" ? "Español" : "English", onclick: () => { lang = c; localStorage.setItem("payLang", c); draw(); } }))),
       el("p", { className: "hint", textContent: t.lead }), el("h4", { textContent: t.sum }), sum,
       el("h4", { id: "prices-vip", textContent: t.s1 }), el("p", { className: "hint", textContent: t.hint }),
       card("img/crown-vip.png", "VIP", t.vipd, v.vip, x => { v.vip = x; }), card("img/crown-premium.png", "VIP Premium", t.premd, v.premium, x => { v.premium = x; }),

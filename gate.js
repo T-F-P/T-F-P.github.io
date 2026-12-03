@@ -27,9 +27,14 @@
     $("#hero-in").href = "#vip"; $("#hero-in").dataset.i = "hero_vip"; $("#hero-in").innerHTML = text("hero_vip");
     bindBuy(); bindGrid(); bindReveal(); loadPrices();
     chatBuyer(); framesPublic($("#frames")); insideExtras($("#inside"));
+    if (sessionStorage.getItem("ownerToken")) {
+      const back = document.createElement("a");
+      back.href = "admin.html"; back.className = "ownerlink"; back.textContent = "♛ " + (BOSS_T[document.documentElement.lang] || BOSS_T.en)[0];
+      $("#menu").prepend(back);
+    }
     const out = document.createElement("button");
     out.className = "link"; out.type = "button"; out.dataset.i = "acc_out"; out.innerHTML = text("acc_out");
-    out.addEventListener("click", async () => { const t = account && account.token; localStorage.removeItem("account"); ["adult", "agree"].forEach(k => sessionStorage.removeItem(k)); if (t) await api({ action: "logout", token: t }).catch(() => {}); location.reload(); });
+    out.addEventListener("click", async () => { const t = account && account.token; localStorage.removeItem("account"); sessionStorage.removeItem("ownerToken"); ["adult", "agree"].forEach(k => sessionStorage.removeItem(k)); if (t) await api({ action: "logout", token: t }).catch(() => {}); location.reload(); });
     $("#menu").append(out);
   }
   // accept = la persona acaba de marcar la casilla 18+
@@ -78,8 +83,34 @@
       onError: () => { if (!entered) msg(text("pay_err")); }
     }).render("#paypal"));
   }
+  // El servidor ha reconocido al dueño: se le pide su contraseña y se abre su panel
+  function boss(r) {
+    const draw = () => {
+      const t = BOSS_T[document.documentElement.lang] || BOSS_T.en;
+      $("#boss-title").textContent = t[0]; $("#boss-text").textContent = r.first ? t[2] : t[1];
+      $("#boss-pass").placeholder = t[3]; $("#boss-pass2").placeholder = t[4]; $("#boss-go").textContent = t[5]; $("#boss-help").textContent = t[6];
+    };
+    draw();
+    new MutationObserver(draw).observe(document.documentElement, { attributeFilter: ["lang"] });
+    const t = () => BOSS_T[document.documentElement.lang] || BOSS_T.en;
+    $("#boss-pass2").hidden = !r.first; $("#boss-pass2").required = r.first; $("#boss-help").hidden = r.first;
+    if (r.first) { $("#boss-pass").minLength = 10; $("#boss-pass").autocomplete = "new-password"; }
+    msg(); $("#gate-in").hidden = true; $("#gate-go").hidden = true; $("#gate-boss").hidden = false; $("#boss-pass").focus();
+    $("#gate-boss").onsubmit = e => {
+      e.preventDefault();
+      if (r.first && $("#boss-pass").value !== $("#boss-pass2").value) { msg(t()[7]); return; }
+      call({ action: "bossEnter", ticket: r.ticket, password: $("#boss-pass").value }, x => {
+        $("#boss-pass").value = $("#boss-pass2").value = "";
+        if (!x.ok) { msg(t()[{ auth: 8, locked: 9, weak: 10 }[x.error] || 11]); return; }
+        localStorage.removeItem("account");
+        sessionStorage.setItem("ownerToken", x.token); sessionStorage.setItem("panelPage", "home");
+        location.href = "admin.html";
+      });
+    };
+  }
   function signed(r) {
     if (!r.ok) { msg(failText(r.error)); return; }
+    if (r.boss) { boss(r); return; }
     account = { token: r.token, email: r.email };
     localStorage.setItem("account", JSON.stringify(account));
     forms();

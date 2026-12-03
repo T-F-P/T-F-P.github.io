@@ -12,45 +12,191 @@
 <div id="rj-badge">⚙ Website linked to <b>RJ Role System</b></div>
 <main class="admin">
   <a class="logo" href="./">The Forbidden Palace</a>
-  <h2>Owner panel</h2>
+  <h2><span class="en">Owner panel</span><span class="es">Panel del dueño</span></h2>
   <p id="msg" role="status"></p>
 
   <form id="login" class="box stack">
-    <label for="email">Email</label>
+    <label for="email"><span class="en">Email</span><span class="es">Correo</span></label>
     <input id="email" type="email" autocomplete="username" required>
-    <label for="password">Password</label>
+    <label for="password"><span class="en">Password</span><span class="es">Contraseña</span></label>
     <input id="password" type="password" autocomplete="current-password" required>
-    <button class="btn hot">Continue</button>
-    <button id="forgot-open" class="link" type="button">First time or forgot password</button>
-    <button id="out-open" class="link" type="button">No puedo entrar: pedir ayuda · I cannot sign in: ask for help</button>
+    <button class="btn hot"><span class="en">Continue</span><span class="es">Continuar</span></button>
+    <button id="forgot-open" class="link" type="button"><span class="en">First time, or forgot password</span><span class="es">Primera vez, o no recuerdo la contraseña</span></button>
+    <button id="out-open" class="link" type="button"><span class="en">I cannot sign in: ask for help</span><span class="es">No puedo entrar: pedir ayuda</span></button>
   </form>
 
   <form id="step2" class="box stack" hidden>
-    <p class="hint">Two-step verification: type the code we sent to your email.</p>
-    <input id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-label="Code" required>
-    <button class="btn hot">Enter</button>
+    <p class="hint"><span class="en">Two-step verification: type the code we sent to your email.</span><span class="es">Verificación en dos pasos: escribe el código que llegó a tu correo.</span></p>
+    <input id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-label="⟦Code¦Código⟧" required>
+    <button class="btn hot"><span class="en">Enter</span><span class="es">Entrar</span></button>
   </form>
 
   <form id="forgot" class="box stack" hidden>
-    <p class="hint">We send a code to the owner email, then you choose a new password (10 characters or more).</p>
-    <input id="f-email" type="email" placeholder="Email" autocomplete="username" required>
-    <button id="f-send" class="btn ghost" type="button">Send me a code</button>
-    <input id="f-code" inputmode="numeric" maxlength="6" placeholder="Code" autocomplete="one-time-code">
-    <input id="f-pass" type="password" placeholder="New password" autocomplete="new-password" minlength="10">
-    <button class="btn hot">Save password</button>
-    <button id="forgot-close" class="link" type="button">Back</button>
+    <p class="hint"><span class="en">We send a code to the owner email. Then you choose a new password (10 characters or more).</span><span class="es">Mandamos un código al correo del dueño. Después eliges una contraseña nueva (10 caracteres o más).</span></p>
+    <input id="f-email" type="email" placeholder="⟦Email¦Correo⟧" autocomplete="username" required>
+    <button id="f-send" class="btn ghost" type="button"><span class="en">Send me a code</span><span class="es">Enviarme un código</span></button>
+    <input id="f-code" inputmode="numeric" maxlength="6" placeholder="⟦Code¦Código⟧" autocomplete="one-time-code">
+    <input id="f-pass" type="password" placeholder="⟦New password¦Contraseña nueva⟧" autocomplete="new-password" minlength="10">
+    <button class="btn hot"><span class="en">Save password</span><span class="es">Guardar contraseña</span></button>
+    <button id="forgot-close" class="link" type="button"><span class="en">Back</span><span class="es">Volver</span></button>
   </form>
 
   <form id="helpout" class="box stack" hidden>
-    <p class="hint">Escribe un correo donde podamos contestarte y qué pasa. No pongas contraseñas ni códigos. · Write an email where we can answer you and what happens. Do not write passwords or codes.</p>
-    <input id="out-email" type="email" placeholder="Email" required>
-    <textarea id="out-text" maxlength="500" rows="4" required aria-label="Message"></textarea>
-    <button class="btn hot">Enviar · Send</button>
-    <button id="out-close" class="link" type="button">Volver · Back</button>
+    <p class="hint"><span class="en">Write an email where we can answer you and what happens. Do not write passwords or codes.</span><span class="es">Escribe un correo donde podamos contestarte y qué pasa. No pongas contraseñas ni códigos.</span></p>
+    <input id="out-email" type="email" placeholder="⟦Email¦Correo⟧" required>
+    <textarea id="out-text" maxlength="500" rows="4" required aria-label="⟦Message¦Mensaje⟧"></textarea>
+    <button class="btn hot"><span class="en">Send</span><span class="es">Enviar</span></button>
+    <button id="out-close" class="link" type="button"><span class="en">Back</span><span class="es">Volver</span></button>
   </form>
 
   <div id="panel" hidden>
-    <nav class="paylangs panelnav"><a href="#robot-box">🤖 Robot</a><a href="#guide-box">📖 Guía · Guide</a><a href="#paypal-box">💳 PayPal</a><a href="#card-box">💳 Tarjeta · Card</a><a href="#pay-box">🏦 Cash App y otros · and more</a><a href="#prices-box">💲 Precios · Prices</a><a href="#sales-box">🤖 Ventas · Sales</a><a href="#pending-box">✔ Compras · Purchases</a><a href="#chats">💬 Privado · Private</a><a href="#forum-box">💡 Sugerencias · Suggestions</a><a href="#frames-admin">🖼 Cuadros · Frames</a><a href="#promo-box">🎉 Ofertas y regalos · Offers</a><a href="#grant-box">👑 Dar VIP · Give VIP</a><a href="#active-box">⭐ VIP activos · Active VIPs</a><a href="#members-box">👥 Entradas · Entries</a><a href="#help-box">🆘 Ayuda · Help</a></nav>
+    <nav class="tabs" aria-label="⟦Menu¦Menú⟧">
+      <button type="button" data-page="home">🏠 <span class="en">Home</span><span class="es">Inicio</span><i hidden></i></button>
+      <button type="button" data-page="sales">✔ <span class="en">Sales</span><span class="es">Ventas</span><i hidden></i></button>
+      <button type="button" data-page="chat">💬 <span class="en">Messages</span><span class="es">Mensajes</span><i hidden></i></button>
+      <button type="button" data-page="shop">💲 <span class="en">Prices</span><span class="es">Precios</span><i hidden></i></button>
+      <button type="button" data-page="offers">🎉 <span class="en">Offers and gifts</span><span class="es">Ofertas y regalos</span><i hidden></i></button>
+      <button type="button" data-page="frames">🖼 <span class="en">Frames</span><span class="es">Cuadros</span><i hidden></i></button>
+      <button type="button" data-page="vip">👑 <span class="en">VIP people</span><span class="es">Personas VIP</span><i hidden></i></button>
+      <button type="button" data-page="money">🏦 <span class="en">Get paid</span><span class="es">Cobros</span><i hidden></i></button>
+      <button type="button" data-page="help">❓ <span class="en">Guide and help</span><span class="es">Guía y ayuda</span><i hidden></i></button>
+      <button type="button" data-page="creator" id="tab-creator" hidden>🛡 <span class="en">Creator</span><span class="es">Creador</span><i hidden></i></button>
+    </nav>
+
+    <div class="page" id="page-home">
+      <p class="pagelead"><span class="en">Welcome. Here you see what needs you today.</span><span class="es">Hola. Aquí ves lo que tienes que hacer hoy.</span></p>
+      <section class="box" id="start-box"><h3>🚀 <span class="en">First steps</span><span class="es">Primeros pasos</span></h3><p class="hint"><span class="en">Press a step to open it. The ✔ appears by itself.</span><span class="es">Pulsa un paso para abrirlo. El ✔ sale solo.</span></p><ul id="startlist"></ul></section>
+      <section class="box" id="robot-box"></section>
+      <section class="box center"><a class="btn ghost" href="./">👀 <span class="en">See the website like a customer</span><span class="es">Ver la web como un cliente</span></a> <button id="logout" class="btn ghost" type="button"><span class="en">Log out</span><span class="es">Salir</span></button></section>
+    </div>
+
+    <div class="page" id="page-sales">
+      <p class="pagelead"><span class="en">Approve purchases and see what you sold.</span><span class="es">Aprueba compras y mira lo que vendiste.</span></p>
+      <section class="box" id="pending-box">
+        <h3><span class="en">Waiting for you</span><span class="es">Esperan tu respuesta</span></h3>
+        <p class="hint"><span class="en">💰 = the payment is confirmed. Without 💰, check that the money arrived. Then press ✔ to approve or ✖ to reject.</span><span class="es">💰 = el pago está confirmado. Sin 💰, mira tú si llegó el dinero. Después pulsa ✔ para aprobar o ✖ para rechazar.</span></p>
+        <ul id="pending"></ul>
+      </section>
+      <section class="box" id="sales-box">
+        <h3>🤖 <span class="en">Sales</span><span class="es">Ventas hechas</span></h3>
+        <p class="hint"><span class="en">⚠ = look at that sale.</span><span class="es">⚠ = hay que mirar esa venta.</span></p>
+        <ul id="sales"></ul>
+      </section>
+      <section class="box" id="members-box"><h3>🚪 <span class="en">Paid the $1 entry</span><span class="es">Pagaron la entrada de $1</span></h3><ul id="members"></ul></section>
+    </div>
+
+    <div class="page" id="page-chat">
+      <p class="pagelead"><span class="en">Answer your customers and read their ideas.</span><span class="es">Contesta a tus clientes y lee sus ideas.</span></p>
+      <section id="chats" class="box"></section>
+      <section class="box" id="forum-box"><h3>💡 <span class="en">Suggestions (public chat)</span><span class="es">Sugerencias (chat público)</span></h3><div id="forum"></div></section>
+    </div>
+
+    <div class="page" id="page-shop">
+      <p class="pagelead"><span class="en">Choose what you sell and for how much.</span><span class="es">Elige qué vendes y a qué precio.</span></p>
+      <section class="box" id="prices-box"></section>
+    </div>
+
+    <div class="page" id="page-offers">
+      <p class="pagelead"><span class="en">Discounts, gift codes and giveaways.</span><span class="es">Descuentos, códigos de regalo y sorteos.</span></p>
+      <section class="box" id="promo-box"></section>
+    </div>
+
+    <div class="page" id="page-frames">
+      <p class="pagelead"><span class="en">Put customers' pictures on the walls of the world.</span><span class="es">Pon las imágenes de tus clientes en las paredes del mundo.</span></p>
+      <section id="frames-admin" class="box"></section>
+    </div>
+
+    <div class="page" id="page-vip">
+      <p class="pagelead"><span class="en">Give VIP, see who has it or take it away.</span><span class="es">Da VIP, mira quién lo tiene o quítalo.</span></p>
+      <section class="box" id="grant-box">
+        <h3>👑 <span class="en">Give VIP</span><span class="es">Dar VIP</span></h3>
+        <p class="hint"><span class="en">Write the exact VRChat name. The world gives the role by itself in a few minutes.</span><span class="es">Escribe el nombre exacto de VRChat. El mundo da el rol solo en unos minutos.</span></p>
+        <form id="grantform" class="stack" autocomplete="off">
+          <label for="g-name"><span class="en">VRChat name</span><span class="es">Nombre de VRChat</span></label>
+          <input id="g-name" maxlength="64" required>
+          <label for="g-plan"><span class="en">Role</span><span class="es">Rol</span></label>
+          <select id="g-plan"><option value="vip">⟦VIP — 24 hours¦VIP — 24 horas⟧</option><option value="premium">⟦VIP Premium — 30 days¦VIP Premium — 30 días⟧</option></select>
+          <button class="btn hot"><span class="en">Give</span><span class="es">Dar</span></button>
+        </form>
+        <p class="hint"><span class="en">VIP Premium can gift a normal VIP (24 hours) to one person at a time inside the world.</span><span class="es">El VIP Premium puede regalar un VIP normal (24 horas) a una persona a la vez dentro del mundo.</span></p>
+      </section>
+      <section class="box" id="active-box">
+        <h3>⭐ <span class="en">Active VIPs</span><span class="es">VIP activos</span></h3>
+        <ul id="active"></ul>
+        <button id="publish" class="btn ghost" type="button"><span class="en">Publish list again</span><span class="es">Publicar la lista otra vez</span></button>
+        <p class="hint"><span class="en">Use this button only if the world did not get a change.</span><span class="es">Usa este botón solo si el mundo no recibió un cambio.</span></p>
+      </section>
+    </div>
+
+    <div class="page" id="page-money">
+      <p class="pagelead"><span class="en">How the money reaches you. You only set this up once.</span><span class="es">Cómo te llega el dinero. Solo se prepara una vez.</span></p>
+      <section class="box" id="paypal-box">
+        <h3>1 · PayPal</h3>
+        <p class="hint"><span class="en">Automatic: it charges and checks the payment by itself.</span><span class="es">Automático: cobra y comprueba el pago solo.</span></p>
+        <p id="pp-state" class="ppstate"></p>
+        <p id="pp-owner" class="hint" hidden><span class="en">Only the owner can connect PayPal.</span><span class="es">Solo el dueño puede conectar PayPal.</span></p>
+        <form id="pp-form" class="stack" autocomplete="off">
+          <details>
+            <summary><span class="en">How to get the two keys</span><span class="es">Cómo conseguir las dos claves</span></summary>
+            <ol class="steps">
+              <li><span class="en">Open <a class="plink" href="https://developer.paypal.com/dashboard/applications/live" target="_blank" rel="noopener">developer.paypal.com</a> and sign in with your PayPal <b>Business</b> account.</span><span class="es">Abre <a class="plink" href="https://developer.paypal.com/dashboard/applications/live" target="_blank" rel="noopener">developer.paypal.com</a> y entra con tu cuenta PayPal <b>Business</b>.</span></li>
+              <li><span class="en">Choose <b>Live</b> at the top.</span><span class="es">Arriba elige <b>Live</b>.</span></li>
+              <li><span class="en">Press <b>Create App</b> and give it a name.</span><span class="es">Pulsa <b>Create App</b> y ponle un nombre.</span></li>
+              <li><span class="en">Inside the app, turn on <b>Transaction Search</b>.</span><span class="es">Dentro de la app, activa <b>Transaction Search</b>.</span></li>
+              <li><span class="en">Copy <b>Client ID</b> and <b>Secret</b> and paste them here.</span><span class="es">Copia <b>Client ID</b> y <b>Secret</b> y pégalos aquí.</span></li>
+            </ol>
+            <p class="hint"><span class="en">Never share the Secret. It is never shown again.</span><span class="es">No compartas el Secret con nadie. No se vuelve a mostrar.</span></p>
+          </details>
+          <label for="pp-id">Client ID</label>
+          <input id="pp-id" maxlength="120" autocomplete="off" required>
+          <label for="pp-secret">Secret</label>
+          <input id="pp-secret" type="password" maxlength="120" autocomplete="new-password" required>
+          <label for="pp-env"><span class="en">Mode</span><span class="es">Modo</span></label>
+          <select id="pp-env"><option value="live">⟦Live — real money¦Live — dinero real⟧</option><option value="sandbox">⟦Sandbox — test¦Sandbox — prueba⟧</option></select>
+          <button class="btn hot"><span class="en">Connect PayPal</span><span class="es">Conectar PayPal</span></button>
+          <button id="pp-off" class="btn ghost" type="button" hidden><span class="en">Disconnect</span><span class="es">Desconectar</span></button>
+        </form>
+      </section>
+      <section class="box" id="card-box">
+        <h3>2 · <span class="en">Card and Cash App → your bank</span><span class="es">Tarjeta y Cash App → tu banco</span></h3>
+        <p class="hint"><span class="en">Automatic, with Stripe. Buyers pay on Stripe's page and Stripe sends the money to your bank.</span><span class="es">Automático, con Stripe. La gente paga en la página de Stripe y Stripe manda el dinero a tu banco.</span></p>
+        <p id="st-state" class="ppstate"></p>
+        <p id="st-owner" class="hint" hidden><span class="en">Only the owner can connect it.</span><span class="es">Solo el dueño puede conectarlo.</span></p>
+        <form id="st-form" class="stack" autocomplete="off">
+          <details>
+            <summary><span class="en">Step by step</span><span class="es">Paso a paso</span></summary>
+            <ol class="steps">
+              <li><span class="en">Read their rules first: <a class="plink" href="https://stripe.com/legal/restricted-businesses" target="_blank" rel="noopener">businesses not allowed</a>. They do not accept selling adult content and can close the account. Describe truthfully what you sell.</span><span class="es">Lee antes sus normas: <a class="plink" href="https://stripe.com/legal/restricted-businesses" target="_blank" rel="noopener">negocios no permitidos</a>. No aceptan venta de contenido para adultos y pueden cerrar la cuenta. Di la verdad sobre lo que vendes.</span></li>
+              <li><span class="en">Create your account at <a class="plink" href="https://dashboard.stripe.com/register" target="_blank" rel="noopener">stripe.com</a> and add your bank there. Never write your bank account here.</span><span class="es">Crea tu cuenta en <a class="plink" href="https://dashboard.stripe.com/register" target="_blank" rel="noopener">stripe.com</a> y pon allí tu banco. Nunca escribas aquí tu cuenta bancaria.</span></li>
+              <li><span class="en">For Cash App: in Stripe open <b>Settings → Payment methods</b> and turn on <b>Cash App Pay</b>. Keep your prices in dollars.</span><span class="es">Para Cash App: en Stripe abre <b>Settings → Payment methods</b> y activa <b>Cash App Pay</b>. Pon tus precios en dólares.</span></li>
+              <li><span class="en">Open <a class="plink" href="https://dashboard.stripe.com/apikeys" target="_blank" rel="noopener">API keys</a>, create a <b>restricted key</b> and set “Checkout Sessions” to “Write”.</span><span class="es">Abre <a class="plink" href="https://dashboard.stripe.com/apikeys" target="_blank" rel="noopener">API keys</a>, crea una <b>clave restringida</b> y en «Checkout Sessions» elige «Write».</span></li>
+              <li><span class="en">Copy the key (it starts with rk_live_) and paste it here.</span><span class="es">Copia la clave (empieza por rk_live_) y pégala aquí.</span></li>
+            </ol>
+          </details>
+          <label for="st-key"><span class="en">Stripe key</span><span class="es">Clave de Stripe</span></label>
+          <input id="st-key" type="password" maxlength="220" autocomplete="new-password" required>
+          <button class="btn hot"><span class="en">Connect</span><span class="es">Conectar</span></button>
+          <button id="st-off" class="btn ghost" type="button" hidden><span class="en">Disconnect</span><span class="es">Desconectar</span></button>
+        </form>
+      </section>
+      <section class="box" id="pay-box">
+        <h3>3 · <span class="en">$cashtag and other links</span><span class="es">$cashtag y otros enlaces</span></h3>
+        <p class="hint"><span class="en">By hand: people pay you directly and you approve each payment in “Sales”. It also works for the $1 entry.</span><span class="es">A mano: la gente te paga directo y tú apruebas cada pago en «Ventas». También sirve para la entrada de $1.</span></p>
+        <form id="payform"></form>
+      </section>
+    </div>
+
+    <div class="page" id="page-help">
+      <p class="pagelead"><span class="en">How to do each thing, step by step.</span><span class="es">Cómo hacer cada cosa, paso a paso.</span></p>
+      <section class="box" id="guide-box"></section>
+      <section class="box" id="help-box">
+        <h3>🆘 <span class="en">Ask for help</span><span class="es">Pedir ayuda</span></h3>
+        <p class="hint"><span class="en">If something fails, or you think someone got into your account, write it here. The website creator gets it, can lock the panel and undo changes.</span><span class="es">Si algo no funciona, o crees que alguien entró en tu cuenta, escríbelo aquí. Le llega al creador de la web, que puede bloquear el panel y deshacer cambios.</span></p>
+        <form id="helpform" class="stack"><textarea id="help-text" maxlength="500" rows="3" required aria-label="⟦Message¦Mensaje⟧"></textarea><button class="btn hot"><span class="en">Send</span><span class="es">Enviar</span></button></form>
+      </section>
+    </div>
+
+    <div class="page" id="page-creator">
     <section id="admin-only" class="box stack" hidden>
       <h3>🛡 Creador: ayuda y emergencias</h3>
       <p id="lock-state" class="ppstate"></p>
@@ -77,109 +223,13 @@
       <p class="hint">El correo anterior pierde el acceso, se desbloquea el panel y se envía la invitación al nuevo.</p>
       <h4>Últimos cambios</h4><ul id="loglist"></ul>
     </section>
-    <section class="box" id="robot-box"></section>
-    <section class="box" id="guide-box"></section>
-    <h2 class="pgroup">1 · Para empezar · Set up</h2>
-    <section class="box" id="paypal-box">
-      <h3>PayPal · $1 entrada · entry</h3>
-      <p id="pp-state" class="ppstate"></p>
-      <p id="pp-owner" class="hint" hidden>Only the owner can connect PayPal. · Solo el dueño puede conectar PayPal.</p>
-      <form id="pp-form" class="stack" autocomplete="off">
-        <details>
-          <summary>Cómo conseguir las dos claves · How to get the two keys</summary>
-          <ol class="steps">
-            <li>Entra en <a href="https://developer.paypal.com/dashboard/applications/live" target="_blank" rel="noopener">developer.paypal.com</a> con tu cuenta PayPal <b>Business</b>. · Sign in with your PayPal <b>Business</b> account.</li>
-            <li>Arriba elige <b>Live</b>. · Choose <b>Live</b> at the top.</li>
-            <li>Pulsa <b>Create App</b>, ponle un nombre y créala. · Press <b>Create App</b> and give it a name.</li>
-            <li>Copia <b>Client ID</b> y <b>Secret</b> y pégalos aquí. · Copy <b>Client ID</b> and <b>Secret</b> here.</li>
-          </ol>
-          <p class="hint">No compartas el Secret con nadie. Aquí se guarda en el servidor y no se vuelve a mostrar. · Never share the Secret. It is stored on the server and never shown again.</p>
-        </details>
-        <label for="pp-id">Client ID</label>
-        <input id="pp-id" maxlength="120" autocomplete="off" required>
-        <label for="pp-secret">Secret</label>
-        <input id="pp-secret" type="password" maxlength="120" autocomplete="new-password" required>
-        <label for="pp-env">Modo · Mode</label>
-        <select id="pp-env"><option value="live">Live — dinero real · real money</option><option value="sandbox">Sandbox — prueba · test</option></select>
-        <button class="btn hot">Conectar PayPal · Connect PayPal</button>
-        <button id="pp-off" class="btn ghost" type="button" hidden>Desconectar · Disconnect</button>
-      </form>
-    </section>
-    <section class="box" id="card-box">
-      <h3>💳 Tarjeta y Cash App → tu banco · Card and Cash App → your bank</h3>
-      <p id="st-state" class="ppstate"></p>
-      <p id="st-owner" class="hint" hidden>Solo el dueño puede conectarlo. · Only the owner can connect it.</p>
-      <form id="st-form" class="stack" autocomplete="off">
-        <details>
-          <summary>Cómo hacerlo, paso a paso · Step by step</summary>
-          <ol class="steps">
-            <li>Crea tu cuenta en <a href="https://dashboard.stripe.com/register" target="_blank" rel="noopener">stripe.com</a> y pon allí tu cuenta bancaria. Aquí no la escribas. · Create your account and add your bank account there. Never write it here.</li>
-            <li>Lee sus normas antes: <a href="https://stripe.com/legal/restricted-businesses" target="_blank" rel="noopener">negocios no permitidos</a>. No aceptan venta de contenido para adultos. Describe con verdad lo que vendes. · Read their rules first. They do not accept selling adult content. Describe truthfully what you sell.</li>
-            <li>Entra en <a href="https://dashboard.stripe.com/apikeys" target="_blank" rel="noopener">Claves API</a>, crea una clave restringida y en «Checkout Sessions» elige «Write». · Open API keys, create a restricted key and set “Checkout Sessions” to “Write”.</li>
-            <li>Copia la clave (empieza por rk_live_) y pégala aquí. · Copy the key (starts with rk_live_) and paste it here.</li>
-            <li><b>Cash App:</b> en Stripe, abre Settings → Payment methods y activa «Cash App Pay» (solo cuentas de EE. UU. y precios en dólares). Si no la tienes, pon tu $cashtag en «Cómo te pagan». · In Stripe, open Settings → Payment methods and turn on “Cash App Pay” (US accounts, prices in dollars). If not, write your $cashtag in “How you get paid”.</li>
-          </ol>
-        </details>
-        <label for="st-key">Clave de Stripe · Stripe key</label>
-        <input id="st-key" type="password" maxlength="220" autocomplete="new-password" required>
-        <button class="btn hot">Conectar tarjeta · Connect card</button>
-        <button id="st-off" class="btn ghost" type="button" hidden>Desconectar · Disconnect</button>
-      </form>
-      <p class="hint">El comprador escribe su tarjeta en la página de Stripe. Ni la web ni el dueño la ven. Stripe manda el dinero a tu banco. · Buyers type their card on Stripe's page. Neither the website nor the owner sees it. Stripe sends the money to your bank.</p>
-    </section>
-    <section class="box" id="pay-box">
-      <h3>How you get paid · Cómo te pagan</h3>
-      <p class="hint">Cash App ($cashtag), PayPal.Me, bank… Buyers see them for the $1 entry and for purchases. You approve these by hand. · Cash App ($cashtag), PayPal.Me, banco… Se ven para la entrada de $1 y las compras. Estos los apruebas tú a mano.</p>
-      <form id="payform"></form>
-    </section>
-    <section class="box" id="prices-box"></section>
-    <h2 class="pgroup">2 · Cada día · Every day</h2>
-    <section class="box" id="sales-box">
-      <h3>🤖 Ventas · Sales</h3>
-      <p class="hint">PayPal, tarjeta y Cash App (por Stripe) se comprueban solos. ⚠ = hay que mirar esa venta. · PayPal, card and Cash App (through Stripe) are checked by themselves. ⚠ = look at that sale.</p>
-      <ul id="sales"></ul>
-    </section>
-    <section class="box" id="pending-box">
-      <h3>Waiting for approval · Compras por aprobar</h3>
-      <p class="hint">💰 = the payment is already confirmed. The rest: check that the money arrived, then press ✔. · 💰 = el pago ya está confirmado. En los demás, mira que llegó el dinero y pulsa ✔.</p>
-      <ul id="pending"></ul>
-    </section>
-    <section id="chats" class="box"></section>
-    <section class="box" id="forum-box"><h3>💡 Sugerencias (chat público) · Suggestions (public chat)</h3><div id="forum"></div></section>
-    <section id="frames-admin" class="box"></section>
-    <h2 class="pgroup">3 · VIP y personas · VIP and people</h2>
-    <section class="box" id="promo-box"></section>
-    <section class="box" id="grant-box">
-      <h3>Give VIP · Dar VIP</h3>
-      <p class="hint">Write the exact VRChat name. The world gives the role by itself within a few minutes. · Escribe el nombre exacto de VRChat. El mundo da el rol solo en unos minutos.</p>
-      <form id="grantform" class="stack" autocomplete="off">
-        <label for="g-name">VRChat name · Nombre de VRChat</label>
-        <input id="g-name" maxlength="64" required>
-        <label for="g-plan">Role · Rol</label>
-        <select id="g-plan"><option value="vip">VIP — 24 hours · 24 horas</option><option value="premium">VIP Premium — 30 days · 30 días</option></select>
-        <button class="btn hot">Give · Dar</button>
-      </form>
-      <p class="hint">VIP Premium can gift a normal VIP (24 hours) to one person at a time inside the world. · El VIP Premium puede regalar un VIP normal (24 horas) a una persona a la vez dentro del mundo.</p>
-    </section>
-    <section class="box" id="active-box">
-      <h3>Active VIPs · VIP activos</h3>
-      <p class="hint">“Remove” takes the role away. “Publish list again” is only for when the world did not get a change. · «Remove» quita el rol. «Publish list again» es solo por si el mundo no recibió un cambio.</p>
-      <ul id="active"></ul>
-      <button id="publish" class="btn ghost" type="button">Publish list again · Publicar otra vez</button>
-    </section>
-    <section class="box" id="members-box">
-      <h3>Paid $1 · Han pagado $1</h3>
-      <ul id="members"></ul>
-    </section>
-    <section class="box" id="help-box">
-      <h3>🆘 Pedir ayuda · Ask for help</h3>
-      <p class="hint">Si algo no funciona o crees que alguien entró en tu cuenta, escríbelo aquí. Le llega al creador de la web, que puede bloquear el panel y deshacer cambios. · If something fails or you think someone got into your account, write it here. The website creator gets it and can lock the panel and undo changes.</p>
-      <form id="helpform" class="stack"><textarea id="help-text" maxlength="500" rows="3" required aria-label="Message"></textarea><button class="btn hot">Enviar · Send</button></form>
-    </section>
-    <button id="logout" class="btn ghost" type="button">Log out · Salir</button>
+    </div>
   </div>
 </main>
+<button id="globe" aria-label="Language" aria-expanded="false">🌐</button>
+<div id="langs" hidden><button data-lang="en">English</button><button data-lang="es">Español</button></div>
 <script src="config.js"></script>
+<script src="panel.js"></script>
 <script src="pay-editor.js"></script>
 <script src="chat.js"></script>
 <script src="shop.js"></script>
