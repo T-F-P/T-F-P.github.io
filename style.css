@@ -265,3 +265,8 @@ html[lang=es] .en,html:not([lang=es]) .es{display:none}
 .cinerow{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;padding:.6em .2em;border-bottom:1px solid rgba(184,92,255,.25)}
 .cinerow b{flex:1 1 10em;overflow-wrap:anywhere}
 .cinerow button:disabled{opacity:.3}
+.cineon{font-weight:700;color:var(--gold)}
+.cinebtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin:10px 0}
+.cinebad{text-align:left;border:1px solid #ff9d3f;border-radius:12px;padding:10px 16px;margin:10px 0}.cinebad ul{margin:6px 0 0;padding-left:1.2em}
+#cine-admin ul.steps,#cine-admin ol.steps,#cine-admin details{text-align:left}#cine-admin details{max-width:none}
+.cinenote:not(:empty){color:var(--gold);font-weight:700}
