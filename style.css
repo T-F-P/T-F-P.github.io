@@ -259,3 +259,9 @@ html[lang=es] .en,html:not([lang=es]) .es{display:none}
 @keyframes crownjump{0%{transform:none}35%{transform:translateY(-70px) rotate(-16deg) scale(1.12)}70%{transform:translateY(0) rotate(6deg)}100%{transform:none}}
 @keyframes letterpop{40%{fill:#ffd36b;font-size:96px}}
 @media(prefers-reduced-motion:reduce){#tfp *{animation:none!important}}
+
+/* Cine */
+.cinelist{padding:0;list-style:none}
+.cinerow{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;padding:.6em .2em;border-bottom:1px solid rgba(184,92,255,.25)}
+.cinerow b{flex:1 1 10em;overflow-wrap:anywhere}
+.cinerow button:disabled{opacity:.3}

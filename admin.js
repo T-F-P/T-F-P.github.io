@@ -11,6 +11,7 @@ const ERRORS = {
 };
 const chats = chatOwner($("#chats"), () => token);
 const frameBox = framesOwner($("#frames-admin"), () => token);
+const cineBox = cineAdmin($("#cine-admin"), () => token);
 const priceBox = ownerPrices($("#prices-box"), () => token, () => frameBox.load());
 const forumBox = forumView($("#forum"), () => token, true);
 ownerGuide($("#guide-box"));
@@ -41,7 +42,7 @@ async function send(action, extra = {}) {
   }
   say(r.publishError || (r.notice ? pick(r.notice) : ""));
   show("panel");
-  if (action === "list" || action === "refresh") { chats.load(); forumBox.load(); frameBox.load(); priceBox.load(r.pending.length); }
+  if (action === "list" || action === "refresh") { chats.load(); forumBox.load(); frameBox.load(); cineBox.load(); priceBox.load(r.pending.length); }
   render(r, action);
   return true;
 }
@@ -137,6 +138,7 @@ function logout() {
   chats.clear();
   forumBox.clear();
   frameBox.clear();
+  cineBox.clear();
   priceBox.clear();
   show("login");
 }
